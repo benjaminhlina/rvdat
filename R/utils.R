@@ -178,6 +178,38 @@ error_too_many_files <- function(output_format) {
   )
 }
 
+#' @keywords internal
+#' @rdname error_functions
+
+error_vdat_cmd <- function(x) {
+
+  cmds <- c("-h", "--help", "--help-all",
+            "-v", "--version", "--app-id",
+            "convert", "inspect", "template")
+
+  if (!is.character(x) || !x %in% cmds) {
+    cli::cli_abort(
+      "`{x}` must be a charcter and one of the following {.val {cmds}}."
+    )
+  }
+}
+
+#' @keywords internal
+#' @rdname error_functions
+
+error_vdat_sub_cmd <- function(x) {
+
+  sub_cmds <- c("--format", "--output",
+                "--timec", " --detection-filter",
+                "--offset-hours", " --segment-hours",
+                "--progress")
+
+  if (!is.character(x) || !x %in% sub_cmds) {
+    cli::cli_abort(
+      "`{x}` must be a charcter and one of the following {.val {sub_cmds}}."
+    )
+  }
+}
 #' Methods
 #'
 #' Methods for VDAT responses
