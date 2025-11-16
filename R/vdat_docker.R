@@ -9,6 +9,12 @@ vdat_docker <- function() {
   error_docker_install()
   error_docker_start()
   # ---- check path and args -----
+  # ---- check path and -----
+
+  # get sh path
+  path <- find.package("rvdat") |>
+    normalizePath() |>
+
   error_path(path)
 
   vdat_path <- file.path(Sys.getenv("HOME"), "vdat") |>
