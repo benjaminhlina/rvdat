@@ -17,14 +17,12 @@
 
 vdat_docker <- function(
   path,
-  args
 ) {
   # ---- check if docker is installed piror to running -----
   error_docker_install()
   error_docker_start()
   # ---- check path and args -----
   error_path(path)
-  error_args(args, valid_args = c("extract", "run"))
 
   # ---- path to shell file -----
   sh_path <- file.path(path, "vdat.sh") |>
@@ -34,12 +32,11 @@ vdat_docker <- function(
   sys::exec_internal("chmod", c("+x", sh_path))
 
   # ----- run extraction of vdat if needed -----
-  if (args == "extract") {
+  if (vdat_exists == FALSE) {
     sh_arg <- file.path(path, "Fathom_Installer.msi") |>
       normalizePath()
   }
   # ---- run vdat ------
-  if (args == "run") {
     sh_arg <- " --help-all"
   }
   sh_run <- sys::exec_internal(sh_path, sh_arg)
