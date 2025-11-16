@@ -4,9 +4,7 @@
 #' and run `vdat.exe`.
 #' @export
 
-vdat_docker <- function(
-  path,
-) {
+vdat_docker <- function() {
   # ---- check if docker is installed piror to running -----
   error_docker_install()
   error_docker_start()
