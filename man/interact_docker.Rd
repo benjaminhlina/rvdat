@@ -5,6 +5,7 @@
 \alias{get_image_size}
 \alias{image_name}
 \alias{image_size}
+\alias{is_docker_running}
 \alias{start_docker}
 \title{Interact with Docker functions}
 \usage{
@@ -13,6 +14,8 @@ get_image_size(image_name, type)
 image_name(image_name = NULL)
 
 image_size(image_name = NULL)
+
+is_docker_running()
 
 start_docker()
 }
