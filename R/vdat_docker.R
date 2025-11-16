@@ -1,18 +1,7 @@
 #' Run `vdat.exe` in docker
 #'
-#' Allows the ability to pull GitHub Container of vdat-docker using `vdat.sh`.
-#'
-#' @param path file path to `vdat.sh` and `Fatham_Installer.msi`. These need
-#' to be in the same location. Path has to be a `character`.
-#' @param args either `extract` or `run` see @details for more information.
-#' `args` has to be a `character`.
-#'
-#' @details
-#' When `args = "extract"`, `vdat.sh` is provided `Fathom_Installer.msi`
-#' which will extract `vdat.exe` to project directory.
-#' When `args = run`,  `vdat.sh` is provide `vdat.exe` which will
-#' run `vdat.exe --help`.
-#'
+#' Allows the ability to pull GitHub Container of vdat-docker using `vdat.sh`
+#' and run `vdat.exe`.
 #' @export
 
 vdat_docker <- function(
