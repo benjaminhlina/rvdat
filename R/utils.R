@@ -1,3 +1,25 @@
+#' Alert functions
+#'
+#'
+#' @name alert_functions
+#' @keywords internal
+
+alert_docker_mode <- function() {
+
+  docker_info <- is_docker_running()
+  status <- docker_info$stderr
+  if (status == 0) {
+    cli::cli_alert_info("Using Docker mode: EXPERIMENTAL!")
+  }
+}
+
+alert_wine_mode <- function() {
+  if (Sys.getenv("RVDAT_WINE_EXE") != "") {
+    cli::cli_alert_info("Using Wine mode: EXPERIMENTAL!")
+  }
+}
+
+
 #' Miscellaneous functions for package checking, building, and CI
 #'
 #' `skip_example_on_ci` and `skip_example_on_runiverse` check the environment for
@@ -61,8 +83,8 @@ error_docker_install <- function() {
     url <- docker_url[[os]] %||% "https://docs.docker.com/get-docker/"
     # ---- switch out Darwin or "MacOS"
     os_corect <- switch(os,
-      "Darwin" = "MacOS",
-      os
+                        "Darwin" = "MacOS",
+                        os
     )
     # ---- error
     cli::cli_abort(
@@ -80,7 +102,7 @@ error_docker_install <- function() {
 
 error_docker_start <- function() {
   # ----- run docker info
-  docker_info <- sys::exec_internal("docker", "info", error = FALSE)
+  docker_info <- is_docker_running()
   # ---- grab error
   std_error <- rawToChar(docker_info$stderr)
   # ---- grab is docker running
@@ -151,7 +173,7 @@ error_path <- function(x) {
     cli::cli_abort("Directory {.val {path}} does not exist.")
   }
 
-  files <- c("vdat.sh", "Fathom_Installer.msi")
+  files <- c("vdat_bh.sh", "Fathom_Installer.msi")
 
   file_paths <- normalizePath(file.path(x, files), mustWork = FALSE)
 
@@ -348,12 +370,18 @@ image_size <- function(image_name = NULL) {
   return(image_size)
 }
 
+#' @keywords internal
+#' @name interact_docker
+is_docker_running <- function() {
+  docker_info <- sys::exec_internal("docker", "info", error = FALSE)
+}
+
 
 #' @name interact_docker
 
 start_docker <- function() {
   # ----- run docker info
-  docker_info <- sys::exec_internal("docker", "info", error = FALSE)
+  docker_info <- is_docker_running()
   # ---- grab error
   std_error <- rawToChar(docker_info$stderr)
   # ---- grab is docker running
@@ -392,6 +420,8 @@ rm_docker_image <- function() {
 #' @export
 #' @name clean_up
 
-rm_vdat <- function(x) {
-  file.remove("vdat.exe")
+rm_vdat <- function() {
+  vdat_path <- file.path(Sys.getenv("HOME"), "vdat/vdat.exe") |>
+    normalizePath()
+  file.remove(vdat_path)
 }
