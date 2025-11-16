@@ -8,7 +8,7 @@
 \usage{
 rm_docker_image()
 
-rm_vdat(x)
+rm_vdat()
 }
 \arguments{
 \item{x}{\code{vdat.exe}}
