@@ -11,6 +11,11 @@ vdat_docker <- function() {
   # ---- check path and args -----
   error_path(path)
 
+  vdat_path <- file.path(Sys.getenv("HOME"), "vdat") |>
+    normalizePath()
+
+  vdat_exists <- file.exists(file.path(vdat_path, "vdat.exe"))
+
   # ---- path to shell file -----
   sh_path <- file.path(path, "vdat.sh") |>
     normalizePath()
