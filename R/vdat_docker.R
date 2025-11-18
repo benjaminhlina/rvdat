@@ -44,7 +44,12 @@ vdat_docker <- function(
     what <- what
     # what[1] <- sprintf(" %s", what[1])
   }
-  sh_run <- sys::exec_internal(sh_path, sh_arg)
+  sh_run <- sys::exec_internal(
+    cmd = sh_path,
+    args = what,
+    error = FALSE,
+    ...
+    )
 
   # ----- git docker image size ----
 
