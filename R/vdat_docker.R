@@ -13,12 +13,11 @@ vdat_docker <- function(
   # ---- check if docker is installed piror to running -----
   error_docker_install()
   error_docker_start()
-  # ---- check path and args -----
   # ---- check path and -----
 
   # get sh path
   path <- find.package("rvdat") |>
-    normalizePath() |>
+    normalizePath()
 
   error_path(path)
 
