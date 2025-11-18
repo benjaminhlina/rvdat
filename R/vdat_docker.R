@@ -35,11 +35,14 @@ vdat_docker <- function(
 
   # ----- run extraction of vdat if needed -----
   if (vdat_exists == FALSE) {
-    sh_arg <- file.path(path, "Fathom_Installer.msi") |>
+    what <- file.path(path, "Fathom_Installer.msi") |>
       normalizePath()
   }
   # ---- run vdat ------
-    sh_arg <- " --help-all"
+  if (vdat_exists == TRUE) {
+
+    what <- what
+    # what[1] <- sprintf(" %s", what[1])
   }
   sh_run <- sys::exec_internal(sh_path, sh_arg)
 
