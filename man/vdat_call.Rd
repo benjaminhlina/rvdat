@@ -14,7 +14,7 @@ vdat_call(what = "--help", print = TRUE, pass_error = FALSE, ...)
 \item{pass_error}{logical. Defaults to FALSE. Capture and pass any error
 through to the user?}
 
-\item{...}{arguments passed to \code{\link[sys:exec]{sys::exec_internal}}.}
+\item{...}{arguments passed to \code{\link[sys:exec_internal]{sys::exec_internal}}.}
 }
 \description{
 Low-level interface to \code{vdat.exe}, wherein arguments are passed directly
