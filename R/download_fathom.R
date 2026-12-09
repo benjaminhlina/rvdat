@@ -173,7 +173,7 @@ download_fathom <- function(
           "/a",
           out_path,
           "/qn",
-          paste0('TARGETDIR=', temp_dir)
+          paste0("TARGETDIR=", temp_dir)
         )
       )
     } else {
