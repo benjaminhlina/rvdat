@@ -17,7 +17,7 @@ test_that("Find vdat in the default Windows location", {
   skip_on_os(c("mac", "linux", "solaris"))
   skip_on_cran()
 
-  original_exe <- Sys.getenv("VDAT_EXE")
+  original_exe <- Sys.getenv("RVDAT_EXE")
 
   here <- vdat_here()
 
@@ -25,7 +25,7 @@ test_that("Find vdat in the default Windows location", {
 
   expect_match(here, "C:/Program Files/Innovasea/Fathom Connect/vdat.exe")
 
-  Sys.setenv(VDAT_EXE = original_exe)
+  Sys.setenv(RVDAT_EXE = original_exe)
 })
 
 
@@ -38,9 +38,9 @@ test_that("Wine mode is activated", {
     message = "Wine not installed"
   )
 
-  original_exe <- Sys.getenv("VDAT_EXE")
+  original_exe <- Sys.getenv("RVDAT_EXE")
 
-  Sys.setenv(VDAT_EXE = "")
+  Sys.setenv(RVDAT_EXE = "")
   expect_message(
     here <- vdat_here(),
     "VDAT detected in Wine installation.",
@@ -51,29 +51,29 @@ test_that("Wine mode is activated", {
     "\\.wine.*vdat"
   )
 
-  Sys.setenv(VDAT_EXE = original_exe)
+  Sys.setenv(RVDAT_EXE = original_exe)
 })
 
 test_that("custom location works", {
-  # Order matters! Do this after above tests edit "VDAT_EXE" variable
+  # Order matters! Do this after above tests edit "RVDAT_EXE" variable
   skip_on_cran()
 
-  original_exe <- Sys.getenv("VDAT_EXE")
+  original_exe <- Sys.getenv("RVDAT_EXE")
   here <- vdat_here()
 
-  file.copy(Sys.getenv("VDAT_EXE"), tempdir())
+  file.copy(Sys.getenv("RVDAT_EXE"), tempdir())
 
   expect_equal(
     vdat_here(normalizePath(file.path(tempdir(), "vdat.exe"))),
     normalizePath(file.path(tempdir(), "vdat.exe"))
   )
 
-  Sys.setenv(VDAT_EXE = original_exe)
+  Sys.setenv(RVDAT_EXE = original_exe)
 })
 
 # test_that("fails with no exe", {
 #   # Log initial env. var.
-#   vdat_env <- Sys.getenv("VDAT_EXE")
+#   vdat_env <- Sys.getenv("RVDAT_EXE")
 #
 #   err <- expect_error(
 #     vdat_here("abc_123")
@@ -87,5 +87,5 @@ test_that("custom location works", {
 #   expect_s3_class(err, c("rlang_error", "error", "condition"))
 #
 #   # Restore env. var.
-#   Sys.setenv(VDAT_EXE = vdat_env)
+#   Sys.setenv(RVDAT_EXE = vdat_env)
 # })
