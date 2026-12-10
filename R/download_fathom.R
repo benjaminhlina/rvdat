@@ -158,13 +158,13 @@ download_fathom <- function(
   utils::unzip(saved, exdir = outdir)
   file.remove(saved)
 
-  out_path <- file.path(outdir, msi_files$Name)
+  out_path <- normalizePath(file.path(outdir, msi_files$Name))
   cli::cli_alert("Installer extracted to {.path {out_path}}.")
 
   if (isTRUE(extract_vdat)) {
-    temp_dir <- file.path(tempdir(), "fathom_extract")
+    temp_dir <- normalizePath(file.path(tempdir(), "fathom_extract"))
     dir.create(temp_dir, recursive = TRUE, showWarnings = FALSE)
-    vdat_path <- file.path(outdir, "vdat.exe")
+    vdat_path <- normalizePath(file.path(outdir, "vdat.exe"))
 
     if (.Platform$OS.type == "windows") {
       exit_code <- sys::exec_wait(
