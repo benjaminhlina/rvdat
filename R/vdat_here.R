@@ -25,42 +25,20 @@ vdat_here <- function(
     )
   }
 
+  current_os <- Sys.info()["sysname"]
+
   # Check for Wine installation on non-Windows OSes
-  if (Sys.info()["sysname"] != "Windows") {
+  if (current_os != "Windows") {
     if (file.exists(wine)) {
       Sys.setenv(RVDAT_WINE_EXE = wine)
     } else {
-      # Wine locations in order of preference
-      wine_locations <- c(
-        "/usr/bin/wine",
-        "/usr/local/bin/wine",
-        # Mac (homebrew)
-        "/opt/homebrew/bin/wine"
-      )
-
-      wine_exists <- file.exists(wine_locations)
-
-      # Error if Wine can't be found automatically
-      if (!any(wine_exists)) {
-        cli::cli_abort(
-          c(
-            "x" = "Not on Windows and unable to find a Wine installation.
-            Please provide an explicit location of the Wine executable to
-            `vdat_here(wine = ...)`."
-          )
-        )
-      }
-
-      # Select the "preferred" (lowest index) Wine
-      Sys.setenv(RVDAT_WINE_EXE = wine_locations[min(which(wine_exists))])
+      find_wine()
     }
   }
 
   if (file.exists(here)) {
     Sys.setenv(RVDAT_EXE = here)
   } else {
-    current_os <- Sys.info()["sysname"]
-
     if (current_os == "Windows") {
       standard_location <- "C:/Program Files/Innovasea/Fathom Connect/vdat.exe"
     } else if (current_os %in% c("Darwin", "Linux")) {
