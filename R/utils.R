@@ -109,11 +109,11 @@ error_docker_start <- function() {
   running <- sub(".*\\.\\s*(.*)$", "\\1", std_error) |>
     trimws()
   # if it isn't run depending on OS start application
-  if (running == "Is the docker daemon running?") {
+  if (running == "sock: connect: no such file or directory") {
     cli::cli_abort(
       c(
         "x" = "Docker is not running",
-        "i" = "Please start Docker."
+        "i" = "Please start Docker application if you are on iOS."
       )
     )
   }
@@ -173,7 +173,7 @@ error_path <- function(x) {
     cli::cli_abort("Directory {.val {path}} does not exist.")
   }
 
-  files <- c("vdat_bh.sh", "Fathom_Installer.msi")
+  files <- c("vdat.sh", "Fathom_Installer.msi")
 
   file_paths <- normalizePath(file.path(x, files), mustWork = FALSE)
 
@@ -211,7 +211,7 @@ error_vdat_cmd <- function(x) {
 
   if (!is.character(x) || !x %in% cmds) {
     cli::cli_abort(
-      "`{x}` must be a charcter and one of the following {.val {cmds}}."
+      "`{x}` is not a valid cmd, use one of the following: {.val {cmds}}."
     )
   }
 }

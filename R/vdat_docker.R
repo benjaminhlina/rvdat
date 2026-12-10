@@ -47,14 +47,14 @@ vdat_docker <- function(
   sh_run <- sys::exec_internal(
     cmd = sh_path,
     args = what,
-    error = FALSE,
+    error = FALSE, 
     ...
     )
 
   # ----- git docker image size ----
 
-  image_sizez <- image_size()
+  image_size <- image_size()
 
   # ----- print output -----
-  print.vdat_docker(x = sh_run, image_size = image_sizez)
+  print.vdat_docker(x = sh_run, image_size = image_size)
 }
