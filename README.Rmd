@@ -23,7 +23,7 @@ knitr::opts_chunk$set(
 
 The intent of this package is to provide lightweight R wrapper functions around Innovasea's VDAT File Tool for those who are intimidated by the shell (me) or just want to keep everything in one language (R, also me).
 
-`rvdat` is intended to play nicely with the [`matos`](https://matos.obrien.page) and [`otndo`](https://otndo.obrien.page) packages, though full connectivity and documentation on how to do so is a work in progress. Please reach out to me at [mike@obrien.page](mailto:mike@obrien.page) or open an issue on GitHub if you need any help.
+`rvdat` is intended to play nicely with the [`otndata`](https://otndata.obrien.page) and [`otndo`](https://otndo.obrien.page) packages, though full connectivity and documentation on how to do so is a work in progress. Please reach out to me at [mike@obrien.page](mailto:mike@obrien.page) or open an issue on GitHub if you need any help.
 
 For similar implementation that has a few more bells and whistles, check out [`glatos::vdat_convert`](https://github.com/ocean-tracking-network/glatos/blob/dev/R/util-vdat.r) in version >= 0.8.0 of the [glatos package](https://github.com/ocean-tracking-network/glatos).
 
@@ -36,6 +36,7 @@ For similar implementation that has a few more bells and whistles, check out [`g
 
 ![](man/figures/README-fathom_connect_download.png)
 
+
 ### Install Fathom Connect
 #### On Windows
 
@@ -43,19 +44,18 @@ Fathom Connect is a Windows-specific program, so if you're running Windows, you'
 
 #### On Linux
 
-Innovasea does not provide a non-Windows version of Fathom Connect and `vdat.exe`. If you're up for doing a little bit more work, you can run `vdat.exe`, and thus `rdvat`, using [Wine](https://www.winehq.org). [Install Wine](https://gitlab.winehq.org/wine/wine/-/wikis/Download) on your Linux distribution of choice, followed by [Winetricks](https://github.com/Winetricks/winetricks); the latter is used to install the needed Windows .NET frameworks: v4.5.2 is needed to run the installer and v 4.8 is needed to run the program. Note that this is a ~1.75GB installation.
+Innovasea does not provide a non-Windows version of Fathom Connect and `vdat.exe`. If you're up for doing a little bit more work, you can run `vdat.exe`, and thus `rdvat`, using [Wine](https://www.winehq.org). [Install Wine](https://gitlab.winehq.org/wine/wine/-/wikis/Download) on your Linux distribution of choice.
 
-After installing, initiate Wine via `wineboot`, then use `winetricks` to set Wine to run as Windows 10 (or greater) and install the needed .NET frameworks.
+After installing, we need to intiate Wine, faking that we have a certain NET framework. If you are already using Wine, this will edit your Wine prefix -- make sure to change to a new Wine prefix if you don't want this to happen.
 
 ```{bash, eval=FALSE, engine='sh'}
-wineboot
-winetricks -q win10 dotnet452 dotnet48
+WINEDLLOVERRIDES="mscoree,mshtml=" wine reg add "HKLM\SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full" /v Release /t REG_DWORD /d 378389 /f /reg:32
 ```
 
-Now, you need to install Fathom Connect. The installer is usually named something like "Install-Fathom-Connect-SOMELONGVERSION.msi", switch this with "Fathom-Connect-Installer.msi" below.
+Now, you need to unpack the Fathom Connect installer, which contains `vdat.exe`. The installer is usually named something like "Install-Fathom-Connect-SOMELONGVERSION.msi", switch this with "Fathom-Connect-Installer.msi" below.
 
 ```{bash, eval=FALSE, engine='sh'}
-wine msiexec /i Fathom-Connect-Installer.msi /qb
+wine msiexec /i Install-Fathom-Connect.msi /qn
 ```
 If things don't work and you're not working headless, run `wine uninstaller` and install via the GUI interface. Yes, it is "`uninstaller`" (counter-intuitive).
 
@@ -64,11 +64,13 @@ To test the installation, run the following. If you see the help dialog, you're 
 wine ./.wine/drive_c/Program\ Files/Innovasea/Fathom\ Connect/vdat.exe --help
 ```
 
-`rvdat` should detect the location of the vdat executable within the Wine installation. Confrim by running `rvdat::vdat_here()`. 
+Note that there will be other Wine-related debugging messages. You can ignore these if you see the help dialog.
+
+`rvdat` should detect the location of the vdat executable within the Wine installation. Confirm by running `rvdat::vdat_here()`. 
 
 ### On Mac
 
-Similar to Linux, [install Wine](https://gitlab.winehq.org/wine/wine/-/wikis/MacOS). Install Fathom Connect accordingly.
+Similar to Linux, [install Wine](https://gitlab.winehq.org/wine/wine/-/wikis/MacOS). Extract `vdat.exe` from Fathom Connect accordingly.
 
 ### Install `rvdat`
 

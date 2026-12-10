@@ -7,11 +7,18 @@
 #'
 #' @export
 #'
-vdat_to_json <- function(vdata_file,
-                         outdir = getwd(),
-                         time_corrected = FALSE,
-                         quiet = FALSE,
-                         filter = NULL) {
+vdat_to_json <- function(
+  vdata_file,
+  outdir = getwd(),
+  time_corrected = FALSE,
+  quiet = FALSE,
+  filter = NULL
+) {
+  cli::cli_alert_danger("`vdat_to_json()` is deprecated.")
+  cli::cli_alert_info(
+    "JSON files were for interal Innovasea testing and have since been removed from {.code vdat.exe}"
+  )
+
   vdat_to(
     output_format = "json",
     vdata_file = vdata_file,

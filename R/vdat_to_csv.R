@@ -12,12 +12,14 @@
 #'
 #' @export
 #'
-vdat_to_csv <- function(vdata_file,
-                        outdir = getwd(),
-                        time_corrected = FALSE,
-                        quiet = FALSE,
-                        folder = FALSE,
-                        filter = NULL) {
+vdat_to_csv <- function(
+  vdata_file,
+  outdir = getwd(),
+  time_corrected = FALSE,
+  quiet = FALSE,
+  folder = FALSE,
+  filter = NULL
+) {
   vdat_to(
     output_format = "csv",
     vdata_file = vdata_file,
@@ -38,7 +40,6 @@ vdat_to_csv <- function(vdata_file,
 #' @param ... arguments passed to `vdat_to`.
 #'
 #' @export
-#' @examplesIf all(skip_example_on_ci(), skip_example_on_runiverse())
 vdat_to_folder <- function(...) {
   vdat_to(
     output_format = "csv",
