@@ -35,7 +35,7 @@ vdat_call <- function(
 
   ## Enter Wine mode if needed
   if (Sys.getenv("RVDAT_WINE_EXE") != "") {
-    cli::cli_alert_info("Using Wine mode: EXPERIMENTAL!")
+    alert_wine_mode()
 
     Sys.setenv(WINEDEBUG = "fixme-all")
     on.exit(Sys.unsetenv("WINEDEBUG"))
