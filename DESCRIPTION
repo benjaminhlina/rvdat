@@ -7,6 +7,7 @@ Authors@R: c(
     person("Benjamin L.", "Hlina", , "benjamin.hlina@gmail.com", role = "ctb")
   )
 Description: Provides lightweight, R-friendly syntax for 'VDAT' shell functions.
+Depends: R (>= 4.3.0)
 License: AGPL (>= 3)
 URL: https://rvdat.obrien.page, https://github.com/mhpob/rvdat
 BugReports: https://github.com/mhpob/rvdat/issues
