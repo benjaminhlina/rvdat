@@ -4,7 +4,7 @@
 \alias{vdat_docker}
 \title{Run \code{vdat.exe} in docker}
 \usage{
-vdat_docker()
+vdat_docker(what = "--help", print = TRUE, pass_error = FALSE, ...)
 }
 \description{
 Allows the ability to pull GitHub Container of vdat-docker using \code{vdat.sh}

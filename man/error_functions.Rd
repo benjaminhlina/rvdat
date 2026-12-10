@@ -10,6 +10,8 @@
 \alias{error_image_name}
 \alias{error_path}
 \alias{error_too_many_files}
+\alias{error_vdat_cmd}
+\alias{error_vdat_sub_cmd}
 \title{Error functions}
 \usage{
 error_args(x, valid_args)
@@ -27,6 +29,10 @@ error_image_name(x)
 error_path(x)
 
 error_too_many_files(output_format)
+
+error_vdat_cmd(x)
+
+error_vdat_sub_cmd(x)
 }
 \arguments{
 \item{x}{argument}
