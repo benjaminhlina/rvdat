@@ -6,6 +6,9 @@
   [`skip_example_on_runiverse()`](https://mhpob.github.io/rvdat/reference/CI_utilities.md)
   : Miscellaneous functions for package checking, building, and CI
 
+- [`download_fathom()`](https://mhpob.github.io/rvdat/reference/download_fathom.md)
+  : Download Fathom Connect
+
 - [`vdat_call()`](https://mhpob.github.io/rvdat/reference/vdat_call.md)
   :
 

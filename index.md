@@ -5,7 +5,7 @@ around Innovasea’s VDAT File Tool for those who are intimidated by the
 shell (me) or just want to keep everything in one language (R, also me).
 
 `rvdat` is intended to play nicely with the
-[`matos`](https://matos.obrien.page) and
+[`otndata`](https://otndata.obrien.page) and
 [`otndo`](https://otndo.obrien.page) packages, though full connectivity
 and documentation on how to do so is a work in progress. Please reach
 out to me at <mike@obrien.page> or open an issue on GitHub if you need
@@ -46,27 +46,24 @@ Innovasea does not provide a non-Windows version of Fathom Connect and
 `vdat.exe`. If you’re up for doing a little bit more work, you can run
 `vdat.exe`, and thus `rdvat`, using [Wine](https://www.winehq.org).
 [Install Wine](https://gitlab.winehq.org/wine/wine/-/wikis/Download) on
-your Linux distribution of choice, followed by
-[Winetricks](https://github.com/Winetricks/winetricks); the latter is
-used to install the needed Windows .NET frameworks: v4.5.2 is needed to
-run the installer and v 4.8 is needed to run the program. Note that this
-is a ~1.75GB installation.
+your Linux distribution of choice.
 
-After installing, initiate Wine via `wineboot`, then use `winetricks` to
-set Wine to run as Windows 10 (or greater) and install the needed .NET
-frameworks.
+After installing, we need to intiate Wine, faking that we have a certain
+NET framework. If you are already using Wine, this will edit your Wine
+prefix – make sure to change to a new Wine prefix if you don’t want this
+to happen.
 
 ``` bash
-wineboot
-winetricks -q win10 dotnet452 dotnet48
+WINEDLLOVERRIDES="mscoree,mshtml=" wine reg add "HKLM\SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full" /v Release /t REG_DWORD /d 378389 /f /reg:32
 ```
 
-Now, you need to install Fathom Connect. The installer is usually named
-something like “Install-Fathom-Connect-SOMELONGVERSION.msi”, switch this
-with “Fathom-Connect-Installer.msi” below.
+Now, you need to unpack the Fathom Connect installer, which contains
+`vdat.exe`. The installer is usually named something like
+“Install-Fathom-Connect-SOMELONGVERSION.msi”, switch this with
+“Fathom-Connect-Installer.msi” below.
 
 ``` bash
-wine msiexec /i Fathom-Connect-Installer.msi /qb
+wine msiexec /i Install-Fathom-Connect.msi /qn
 ```
 
 If things don’t work and you’re not working headless, run
@@ -80,15 +77,18 @@ you’re good to go!
 wine ./.wine/drive_c/Program\ Files/Innovasea/Fathom\ Connect/vdat.exe --help
 ```
 
+Note that there will be other Wine-related debugging messages. You can
+ignore these if you see the help dialog.
+
 `rvdat` should detect the location of the vdat executable within the
-Wine installation. Confrim by running
+Wine installation. Confirm by running
 [`rvdat::vdat_here()`](https://mhpob.github.io/rvdat/reference/vdat_here.md).
 
 ### On Mac
 
 Similar to Linux, [install
-Wine](https://gitlab.winehq.org/wine/wine/-/wikis/MacOS). Install Fathom
-Connect accordingly.
+Wine](https://gitlab.winehq.org/wine/wine/-/wikis/MacOS). Extract
+`vdat.exe` from Fathom Connect accordingly.
 
 ### Install `rvdat`
 
@@ -193,7 +193,7 @@ What version?
 
 vdat_version()
 #> ℹ Using Wine mode: EXPERIMENTAL!
-#> [1] "vdat-14.12.3-20251208-47edf0-release"
+#> [1] "vdat-17.3.1-20261023-47f0c3-release"
 ```
 
 Convert a VRL to CSV:
@@ -203,9 +203,9 @@ Convert a VRL to CSV:
 ## vdat_to_csv("SOME-VDAT-FILE")
 #> ℹ Using Wine mode: EXPERIMENTAL!
 #> ✔ File converted:
-#>   /tmp/RtmpzpijvS/readme_files/HR2-180_461396_2021-04-20_173145.vdat
+#>   /tmp/RtmpUv6ybG/readme_files/HR2-180_461396_2021-04-20_173145.vdat
 #> ℹ File saved in:
-#>   /tmp/RtmpzpijvS/readme_files/HR2-180_461396_2021-04-20_173145.csv
+#>   /tmp/RtmpUv6ybG/readme_files/HR2-180_461396_2021-04-20_173145.csv
 ```
 
 Convert a VRL to a folder of CSVs split by data type:
@@ -215,9 +215,9 @@ Convert a VRL to a folder of CSVs split by data type:
 ## vdat_to_folder("SOME-VDAT-FILE")
 #> ℹ Using Wine mode: EXPERIMENTAL!
 #> ✔ File converted:
-#>   /tmp/RtmpzpijvS/readme_files/HR2-180_461396_2021-04-20_173145.vdat
+#>   /tmp/RtmpUv6ybG/readme_files/HR2-180_461396_2021-04-20_173145.vdat
 #> ℹ Files saved in:
-#>   /tmp/RtmpzpijvS/readme_files/HR2-180_461396_2021-04-20_173145.csv-fathom-split
+#>   /tmp/RtmpUv6ybG/readme_files/HR2-180_461396_2021-04-20_173145.csv-fathom-split
 ## list.files("SOME-VDAT-FILE.csv-fathom-split")
 #> character(0)
 ```
@@ -573,6 +573,7 @@ vdat_call("--help")
 #>   --help-all                  Show help for all commands (and exit)
 #>   -v,--version                Print application version (and exit)
 #>   --app-id                    Print application identity (and exit)
+#>   -p,--progress               Display progress on console
 #> 
 #> 
 #> Subcommands:

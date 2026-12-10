@@ -14,10 +14,3 @@ vdat_to_folder(...)
 - ...:
 
   arguments passed to `vdat_to`.
-
-## Examples
-
-``` r
-if (FALSE) { # all(skip_example_on_ci(), skip_example_on_runiverse())
-}
-```

@@ -13,12 +13,12 @@ Source:
 [`DESCRIPTION`](https://github.com/mhpob/rvdat/blob/main/DESCRIPTION)
 
 O'Brien M (2026). *rvdat: Lightweight Access to 'VDAT' Shell Commands*.
-R package version 0.3.1, <https://rvdat.obrien.page>.
+R package version 0.4.0, <https://rvdat.obrien.page>.
 
     @Manual{,
       title = {rvdat: Lightweight Access to 'VDAT' Shell Commands},
       author = {Michael O'Brien},
       year = {2026},
-      note = {R package version 0.3.1},
+      note = {R package version 0.4.0},
       url = {https://rvdat.obrien.page},
     }
