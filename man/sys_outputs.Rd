@@ -10,6 +10,11 @@
 
 \method{print}{vdat_resp}(x, ...)
 }
+\arguments{
+\item{x}{an object}
+
+\item{image_size}{a vector containing the size of the image}
+}
 \description{
 Methods for VDAT responses
 }

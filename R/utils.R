@@ -236,13 +236,46 @@ error_vdat_sub_cmd <- function(x) {
     )
   }
 }
+
+#' Find Wine installation on non-Windows systems
+#'
+#' @keywords internal
+find_wine <- function() {
+  # Wine locations in order of preference
+  wine_locations <- c(
+    "/usr/bin/wine",
+    "/usr/local/bin/wine",
+    # Mac (homebrew)
+    "/opt/homebrew/bin/wine"
+  )
+
+  wine_exists <- file.exists(wine_locations)
+
+  # Error if Wine can't be found automatically
+  if (!any(wine_exists)) {
+    cli::cli_abort(
+      c(
+        "x" = "Not on Windows and unable to find a Wine installation.
+            Please provide an explicit location of the Wine executable to
+            `vdat_here(wine = ...)`."
+      )
+    )
+  }
+
+  # Select the "preferred" (lowest index) Wine
+  Sys.setenv(RVDAT_WINE_EXE = wine_locations[min(which(wine_exists))])
+}
+
+
 #' Methods
 #'
 #' Methods for VDAT responses
-#'
+#' @param x an object
+#' @param image_size a vector containing the size of the image 
+#' 
 #' @keywords internal
 #' @name sys_outputs
-
+#' @export
 print.vdat_docker <- function(x, image_size, ...) {
   dots <- list(...)
   args <- dots$args
@@ -286,8 +319,11 @@ print.vdat_docker <- function(x, image_size, ...) {
   cli::cli_rule(left = "End of Output")
 }
 
+
+
 #' @keywords internal
 #' @name sys_outputs
+#' @export
 
 print.vdat_resp <- function(x, ...) {
   rawToChar(x$stdout) |>
