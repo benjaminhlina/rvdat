@@ -33,6 +33,7 @@ vdat_docker <- function(
   # ---- make it excutable -----
   sys::exec_internal("chmod", c("+x", sh_path))
 
+ 
   # ----- run extraction of vdat if needed -----
   if (vdat_exists == FALSE) {
     installer_name <- "Install-Fathom-Connect-*"
@@ -43,10 +44,13 @@ vdat_docker <- function(
   }
   # ---- run vdat ------
   if (vdat_exists == TRUE) {
-
-    what <- what
+    if (length(what) == 1) {
+      what <- strsplit(what, " +")[[1]]
+    } else {
+       what <- what
+    } 
     # what[1] <- sprintf(" %s", what[1])
-  }
+}
   sh_run <- sys::exec_internal(
     cmd = sh_path,
     args = what,

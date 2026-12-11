@@ -296,7 +296,7 @@ print.vdat_docker <- function(x, image_size, ...) {
     ))
     cli::cli_alert_success(paste(
       "Docker image unpacked size:",
-      image_size$unpacked_size, "Gb"
+      image_size$unpacked_size, "Mb"
     ))
   }
 
