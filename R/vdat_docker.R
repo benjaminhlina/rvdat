@@ -18,7 +18,7 @@ vdat_docker <- function(
   # get sh path
   path <- find.package("rvdat") |>
     normalizePath()
-
+  
   error_path(path)
 
   vdat_path <- file.path(Sys.getenv("HOME"), "vdat") |>
@@ -35,8 +35,11 @@ vdat_docker <- function(
 
   # ----- run extraction of vdat if needed -----
   if (vdat_exists == FALSE) {
-    what <- file.path(path, "Fathom_Installer.msi") |>
-      normalizePath()
+    installer_name <- "Install-Fathom-Connect-*"
+
+    what <- file.path(path, installer_name) |> 
+      Sys.glob() |> 
+      normalizePath(mustWork = FALSE)
   }
   # ---- run vdat ------
   if (vdat_exists == TRUE) {
@@ -52,6 +55,7 @@ vdat_docker <- function(
     )
 
   # ----- git docker image size ----
+
 
   image_size <- image_size()
 
