@@ -10,13 +10,17 @@
 #'  Defaults to TRUE.
 #' @param wine_prefix Currently unused. Eventually will allow installation into a
 #'   custom Wine prefix.
+#' @param  for_docker a logical value that determines where to download and unzip 
+#'   fathom connect. Default is `FALSE`. If `TRUE` it will download and unzip the installer
+#'   in the root directory of the package i.e., `normalizePath(ind.package("rvdat"))`. `
 #'
 #' @export
 download_fathom <- function(
   outdir = getwd(),
   timeout = 30,
   extract_vdat = TRUE,
-  wine_prefix = NULL
+  wine_prefix = NULL,
+  for_docker = FALSE
 ) {
   if (!requireNamespace("chromote", quietly = TRUE)) {
     cli::cli_abort(
@@ -36,7 +40,13 @@ download_fathom <- function(
 
   base_url <- "https://support.fishtracking.innovasea.com/s/downloads"
   dir.create(outdir, showWarnings = FALSE, recursive = TRUE)
+
+  if (isTRUE(for_docker)) {
+     outdir <- find.package("rvdat") |>
+       normalizePath()
+  } else {
   outdir <- normalizePath(outdir, mustWork = TRUE)
+  }
 
   session <- chromote::ChromoteSession$new()
   on.exit(session$close(), add = TRUE)
@@ -154,10 +164,11 @@ download_fathom <- function(
   }
 
   cli::cli_alert("Extracting installer from `.zip` file...")
-  msi_files <- utils::unzip(file.path(outdir, saved), list = TRUE)
-  utils::unzip(saved, exdir = outdir)
-  file.remove(saved)
 
+  zip_path <- file.path(outdir, saved)
+  msi_files <- utils::unzip(zip_path, list = TRUE)
+  utils::unzip(zip_path, exdir = outdir)
+  file.remove(zip_path)
   out_path <- normalizePath(file.path(outdir, msi_files$Name))
   cli::cli_alert("Installer extracted to {.path {out_path}}.")
 
@@ -177,7 +188,7 @@ download_fathom <- function(
         )
       )
     } else {
-      find_wine()
+      # find_wine()
       cli::cli_alert_info("Using Wine mode: EXPERIMENTAL!")
 
       Sys.setenv(
@@ -242,4 +253,4 @@ download_fathom <- function(
   }
 
   invisible(out_path)
-}
+  }
