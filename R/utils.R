@@ -4,6 +4,8 @@
 #' @name alert_functions
 #' @keywords internal
 
+# these could be converted into one function with arg mode that is either 
+# "wine" or "docker". 
 alert_docker_mode <- function() {
 
   docker_info <- is_docker_running()
@@ -173,9 +175,11 @@ error_path <- function(x) {
     cli::cli_abort("Directory {.val {path}} does not exist.")
   }
 
-  files <- c("vdat.sh", "Fathom_Installer.msi")
+  files <- c("vdat.sh", "Install-Fathom-Connect-*")
 
-  file_paths <- normalizePath(file.path(x, files), mustWork = FALSE)
+  file_paths <- file.path(x, files) |> 
+    Sys.glob() |> 
+    normalizePath(mustWork = FALSE)
 
   missing_files <- files[!file.exists(file_paths)]
 
