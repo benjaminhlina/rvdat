@@ -16,3 +16,5 @@
 ^vignettes/_matos-rvdat\.Rmd$
 ^codecov\.yml$
 ^codemeta\.json$
+^[.]?air[.]toml$
+^\.vscode$
