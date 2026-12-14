@@ -10,9 +10,6 @@ rm_docker_image()
 
 rm_vdat()
 }
-\arguments{
-\item{x}{\code{vdat.exe}}
-}
 \description{
 Remove docker image or \code{vdat.exe}
 }

@@ -461,8 +461,7 @@ rm_docker_image <- function() {
     }
   )
 }
-
-#' @param x `vdat.exe`
+#' Remove `vdat.exe`
 #' @export
 #' @name clean_up
 
@@ -470,4 +469,30 @@ rm_vdat <- function() {
   vdat_path <- file.path(Sys.getenv("HOME"), "vdat/vdat.exe") |>
     normalizePath()
   file.remove(vdat_path)
+}
+
+
+#' File path functions
+#' @keywords internal
+#' @name path
+package_path <- function() {
+  path <- find.package("rvdat") |>
+    normalizePath()
+
+  return(path)
+}
+#' @param path a string contianing a path
+#' @keywords internal
+#' @name path
+vdat_exists <- function(path) {
+  vdat_exists <- file.exists(file.path(path, "vdat.exe"))
+  return(vdat_exists)
+}
+
+#' @keywords internal
+#' @name path
+vdat_path <- function() {
+  vdat_location <- file.path(Sys.getenv("HOME"), "vdat") |>
+    normalizePath()
+  return(vdat_location)
 }
