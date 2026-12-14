@@ -29,5 +29,6 @@ knit("_how-to-use-rvdat.Rmd", "how-to-use-rvdat.Rmd")
 knit("_vdat-data-structure.Rmd", "vdat-data-structure.Rmd")
 knit("_vdat-data-columns.Rmd", "vdat-data-columns.Rmd")
 knit("_matos-rvdat.Rmd", "matos-rvdat.Rmd")
+knit("_how-to-use-rvdat-linux-mac.Rmd", "how-to-use-rvdat-linux-mac.Rmd")
 
 setwd(orig_wd)

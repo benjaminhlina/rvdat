@@ -1,0 +1,57 @@
+---
+title: "How to use rvdat for Linux and Mac"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{how-to-use-rvdat-linux-mac}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, kintr-intro, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+# Introduction 
+
+This vignette will walk you through how to use `{rvdat}` on a machine that is running either macOS or Linux. We need to do somethings 
+differently because [Fathom Connect](https://support.fishtracking.innovasea.com/s/downloads) is only developed for Windows. 
+
+One peice of crucial infrastructure is you need to install [Docker](https://www.docker.com/) on your machine. 
+To see installations instructions please visit. 
+  - [macOS](https://docs.docker.com/desktop/install/mac-install/)
+  - [Linux](https://docs.docker.com/engine/install/) 
+
+## Loading the package and Fathom Connect  
+
+First we will load `{rvdat}`. 
+
+```{r setup}
+library(rvdat)
+```
+
+Next, we need to download [Fathom Connect](https://support.fishtracking.innovasea.com/s/downloads) and deposit it in the root folder of the package. We can do this by supplying the argument `extract_vdat` with `FALSE` and `for_docker` with `TRUE`. 
+
+```{r download-fathom}
+download_fathom(extract_vdat = FALSE, for_docker = TRUE)
+```
+
+## Downloading the docker container 
+
+If you are on macOS, prior to downloading the docker container you need to have the Docker Desktop App downloaded and running in the background. The below will not work if this is not running. If you are Linux you do not need to do this. 
+
+We will first download the docker container using `vdat_docker()` we do not need to specify any arguments. 
+```{r download-container}
+download_docker_image()
+```
+
+Next we can start to work with `vdat.exe` by calling `vdat_docker()` with an argument. Right now this is going to be `vdat_docker()` but eventually this will become part of `vdat_call()` which you will then just use `vdat_*()` to interact with it. 
+
+```{r run-rvdat}
+vdat_docker(what = "--help")
+```
+
+Great! We can see that we are able to talk and work with `vdat.exe` on a non-Windows machine. 
+
