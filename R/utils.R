@@ -4,8 +4,8 @@
 #' @name alert_functions
 #' @keywords internal
 
-# these could be converted into one function with arg mode that is either 
-# "wine" or "docker". 
+# these could be converted into one function with arg mode that is either
+# "wine" or "docker".
 alert_mode <- function(mode = c("docker", "wine")) {
   if (mode %in% "docker") {
     docker_info <- is_docker_running()
@@ -14,7 +14,7 @@ alert_mode <- function(mode = c("docker", "wine")) {
       cli::cli_alert_info("Using Docker mode: EXPERIMENTAL!")
     }
   }
-  
+
   if (mode %in% "wine") {
     if (Sys.getenv("RVDAT_WINE_EXE") != "") {
       cli::cli_alert_info("Using Wine mode: EXPERIMENTAL!")
@@ -84,10 +84,7 @@ error_docker_install <- function() {
     # ---- select the corect url for the right OS
     url <- docker_url[[os]] %||% "https://docs.docker.com/get-docker/"
     # ---- switch out Darwin or "MacOS"
-    os_corect <- switch(os,
-                        "Darwin" = "macOS",
-                        os
-    )
+    os_corect <- switch(os, "Darwin" = "macOS", os)
     # ---- error
     cli::cli_abort(
       c(
@@ -150,7 +147,7 @@ error_generic_call <- function(what, error) {
   )
 }
 
-#' @param path a `character` string that is a file/folder path. 
+#' @param path a `character` string that is a file/folder path.
 #' @keywords internal
 #' @rdname error_functions
 
@@ -170,9 +167,8 @@ error_path <- function(path) {
 
   files <- c("vdat.sh", "Install-Fathom-Connect-*")
 
-  file_paths <- file.path(path, files) 
+  file_paths <- file.path(path, files)
   missing_files <- files[lengths(lapply(file_paths, Sys.glob)) == 0]
-
 
   if (length(missing_files)) {
     cli::cli_abort(c(
@@ -199,10 +195,17 @@ error_too_many_files <- function(output_format) {
 #' @rdname error_functions
 
 error_vdat_cmd <- function(x) {
-
-  cmds <- c("-h", "--help", "--help-all",
-            "-v", "--version", "--app-id",
-            "convert", "inspect", "template")
+  cmds <- c(
+    "-h",
+    "--help",
+    "--help-all",
+    "-v",
+    "--version",
+    "--app-id",
+    "convert",
+    "inspect",
+    "template"
+  )
 
   if (!is.character(x) || !x %in% cmds) {
     cli::cli_abort(
@@ -215,11 +218,15 @@ error_vdat_cmd <- function(x) {
 #' @rdname error_functions
 
 error_vdat_sub_cmd <- function(x) {
-
-  sub_cmds <- c("--format", "--output",
-                "--timec", " --detection-filter",
-                "--offset-hours", " --segment-hours",
-                "--progress")
+  sub_cmds <- c(
+    "--format",
+    "--output",
+    "--timec",
+    " --detection-filter",
+    "--offset-hours",
+    " --segment-hours",
+    "--progress"
+  )
 
   if (!is.character(x) || !x %in% sub_cmds) {
     cli::cli_abort(
@@ -262,8 +269,8 @@ find_wine <- function() {
 #'
 #' Methods for VDAT responses
 #' @param x an object
-#' @param image_size a vector containing the size of the image 
-#' 
+#' @param image_size a vector containing the size of the image
+#'
 #' @keywords internal
 #' @name sys_outputs
 #' @export
@@ -287,7 +294,8 @@ print.vdat_docker <- function(x, image_size, ...) {
     ))
     cli::cli_alert_success(paste(
       "Docker image unpacked size:",
-      image_size$unpacked_size, "Mb"
+      image_size$unpacked_size,
+      "Mb"
     ))
   }
 
@@ -302,14 +310,12 @@ print.vdat_docker <- function(x, image_size, ...) {
       }
     }
 
-
     cat(cli::col_green(stdout_text), "\n")
   }
 
   # Optional: final separator
   cli::cli_rule(left = "End of Output")
 }
-
 
 
 #' @keywords internal
@@ -385,7 +391,6 @@ image_size <- function(image_name = NULL) {
     type = "unpacked_size"
   )
 
-
   image_size <- list(
     download_size = rawToChar(download_size$stdout),
     unpacked_size = rawToChar(unpacked_size$stdout)
@@ -417,19 +422,27 @@ start_docker <- function() {
   running <- sub(".*\\.\\s*(.*)$", "\\1", std_error) |>
     trimws()
   # if it isn't run depending on OS start application
-  if (running %in% c("Is the docker daemon running?", 
-    "sock: connect: no such file or directory")) {
+  if (
+    running %in%
+      c(
+        "Is the docker daemon running?",
+        "sock: connect: no such file or directory"
+      )
+  ) {
     os <- Sys.info()[["sysname"]]
 
     if (os == "Darwin") {
       sys::exec_internal("open", c("-a", "docker"))
     }
     if (os == "Linux") {
-      sys::exec_internal("systemctl", c(
-        "--user",
-        "start",
-        "docker-desktop"
-      ))
+      sys::exec_internal(
+        "systemctl",
+        c(
+          "--user",
+          "start",
+          "docker-desktop"
+        )
+      )
     }
     cli::cli_alert_info("Starting Docker desktop application.")
   } else {
