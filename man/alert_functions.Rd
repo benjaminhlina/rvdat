@@ -2,10 +2,13 @@
 % Please edit documentation in R/utils.R
 \name{alert_functions}
 \alias{alert_functions}
-\alias{alert_docker_mode}
+\alias{alert_mode}
 \title{Alert functions}
 \usage{
-alert_docker_mode()
+alert_mode(mode = c("docker", "wine"))
+}
+\arguments{
+\item{mode}{a \code{character} that is either \code{"docker"} or \verb{"wine". }}
 }
 \description{
 Alert functions

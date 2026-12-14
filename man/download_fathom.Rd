@@ -27,7 +27,7 @@ custom Wine prefix.}
 
 \item{for_docker}{a logical value that determines where to download and unzip
 fathom connect. Default is \code{FALSE}. If \code{TRUE} it will download and unzip the installer
-in the root directory of the package i.e., \code{normalizePath(ind.package("rvdat"))}. `}
+in the root directory of the package i.e., \code{normalizePath(find.package("rvdat"))}. `}
 }
 \description{
 Downloads the Fathom Connect installer from Innovasea

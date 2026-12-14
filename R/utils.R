@@ -1,26 +1,26 @@
 #' Alert functions
 #'
-#'
+#' @param mode a `character` that is either `"docker"` or `"wine". `
 #' @name alert_functions
 #' @keywords internal
 
 # these could be converted into one function with arg mode that is either 
 # "wine" or "docker". 
-alert_docker_mode <- function() {
-
-  docker_info <- is_docker_running()
-  status <- docker_info$stderr
-  if (status == 0) {
-    cli::cli_alert_info("Using Docker mode: EXPERIMENTAL!")
+alert_mode <- function(mode = c("docker", "wine")) {
+  if (mode %in% "docker") {
+    docker_info <- is_docker_running()
+    status <- docker_info$status
+    if (status %in% 0) {
+      cli::cli_alert_info("Using Docker mode: EXPERIMENTAL!")
+    }
+  }
+  
+  if (mode %in% "wine") {
+    if (Sys.getenv("RVDAT_WINE_EXE") != "") {
+      cli::cli_alert_info("Using Wine mode: EXPERIMENTAL!")
+    }
   }
 }
-
-alert_wine_mode <- function() {
-  if (Sys.getenv("RVDAT_WINE_EXE") != "") {
-    cli::cli_alert_info("Using Wine mode: EXPERIMENTAL!")
-  }
-}
-
 
 #' Miscellaneous functions for package checking, building, and CI
 #'
@@ -85,7 +85,7 @@ error_docker_install <- function() {
     url <- docker_url[[os]] %||% "https://docs.docker.com/get-docker/"
     # ---- switch out Darwin or "MacOS"
     os_corect <- switch(os,
-                        "Darwin" = "MacOS",
+                        "Darwin" = "macOS",
                         os
     )
     # ---- error
@@ -115,7 +115,7 @@ error_docker_start <- function() {
     cli::cli_abort(
       c(
         "x" = "Docker is not running",
-        "i" = "Please start Docker application if you are on iOS."
+        "i" = "Please start the Docker desktop application if you are on macOS."
       )
     )
   }
@@ -149,44 +149,35 @@ error_generic_call <- function(what, error) {
     )
   )
 }
+
+#' @param path a `character` string that is a file/folder path. 
 #' @keywords internal
 #' @rdname error_functions
 
-error_image_name <- function(x) {
-  if (!is.character(x) & !is.null(x)) {
-    cli::cli_abort("Image name has to be character")
-  }
-}
-
-#' @keywords internal
-#' @rdname error_functions
-
-error_path <- function(x) {
+error_path <- function(path) {
   # if not supplied error
-  if (missing(x) || is.null(x)) {
+  if (missing(path) || is.null(path)) {
     cli::cli_abort("Argument {.var path} is missing or NULL.")
   }
   # if not character or length 1 error
-  if (!is.character(x) || length(x) != 1) {
+  if (!is.character(path) || length(path) != 1) {
     cli::cli_abort("`path` needs to be a character and has a length greater 1")
   }
   # if path doesn't exist that path exists
-  if (!dir.exists(x)) {
+  if (!dir.exists(path)) {
     cli::cli_abort("Directory {.val {path}} does not exist.")
   }
 
   files <- c("vdat.sh", "Install-Fathom-Connect-*")
 
-  file_paths <- file.path(x, files) |> 
-    Sys.glob() |> 
-    normalizePath(mustWork = FALSE)
+  file_paths <- file.path(path, files) 
+  missing_files <- files[lengths(lapply(file_paths, Sys.glob)) == 0]
 
-  missing_files <- files[!file.exists(file_paths)]
 
   if (length(missing_files)) {
     cli::cli_abort(c(
-      "Missing file(s) in path {.path {x}}:",
-      paste0("x ", missing_files, collapse = ", ")
+      "Missing file(s) in path {.path {path}}:",
+      paste0("path ", missing_files, collapse = ", ")
     ))
   }
 }
@@ -340,7 +331,6 @@ print.vdat_resp <- function(x, ...) {
 #' @name interact_docker
 
 get_image_size <- function(image_name, type) {
-  error_image_name(image_name)
   error_args(type, valid_args = c("download_size", "unpacked_size"))
 
   if (type %in% "download_size") {
@@ -373,7 +363,6 @@ get_image_size <- function(image_name, type) {
 #' @keywords internal
 #' @name interact_docker
 image_name <- function(image_name = NULL) {
-  error_image_name(image_name)
   if (is.null(image_name)) {
     image_name <- "ghcr.io/trackyverse/vdat:latest"
   }
@@ -414,8 +403,8 @@ image_size <- function(image_name = NULL) {
 #' @name interact_docker
 is_docker_running <- function() {
   docker_info <- sys::exec_internal("docker", "info", error = FALSE)
+  return(docker_info)
 }
-
 
 #' @name interact_docker
 
@@ -428,7 +417,8 @@ start_docker <- function() {
   running <- sub(".*\\.\\s*(.*)$", "\\1", std_error) |>
     trimws()
   # if it isn't run depending on OS start application
-  if (running == "Is the docker daemon running?") {
+  if (running %in% c("Is the docker daemon running?", 
+    "sock: connect: no such file or directory")) {
     os <- Sys.info()[["sysname"]]
 
     if (os == "Darwin") {
@@ -441,7 +431,16 @@ start_docker <- function() {
         "docker-desktop"
       ))
     }
+    cli::cli_alert_info("Starting Docker desktop application.")
+  } else {
+    cli::cli_alert_info("Docker desktop application is running.")
   }
+}
+#' @name interact_docker
+quit_docker <- function() {
+  cli::cli_alert_info("Quitting Docker desktop application.")
+  sys::exec_internal("docker", c("desktop", "stop"))
+  cli::cli_alert("Docker desktop application has been closed.")
 }
 #' Clean up after extracting
 #'
@@ -451,10 +450,17 @@ start_docker <- function() {
 #' @rdname clean_up
 
 rm_docker_image <- function() {
-  x <- sys::exec_internal("docker", c("rmi", image_name()))
-  print.vdat_resp(x)
+  error_docker_start()
+  tryCatch(
+    {
+      x <- sys::exec_internal("docker", c("rmi", image_name()))
+      print.vdat_resp(x)
+    },
+    error = function(e) {
+      cli::cli_alert_info("Docker image has already been removed.")
+    }
+  )
 }
-
 
 #' @param x `vdat.exe`
 #' @export
