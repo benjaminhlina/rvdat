@@ -10,9 +10,9 @@
 #'  Defaults to TRUE.
 #' @param wine_prefix Currently unused. Eventually will allow installation into a
 #'   custom Wine prefix.
-#' @param  for_docker a logical value that determines where to download and unzip 
+#' @param for_docker a logical value that determines where to download and unzip 
 #'   fathom connect. Default is `FALSE`. If `TRUE` it will download and unzip the installer
-#'   in the root directory of the package i.e., `normalizePath(ind.package("rvdat"))`. `
+#'   in the root directory of the package i.e., `normalizePath(find.package("rvdat"))`. `
 #'
 #' @export
 download_fathom <- function(

@@ -7,7 +7,6 @@
 \alias{error_file_location}
 \alias{error_functions}
 \alias{error_generic_call}
-\alias{error_image_name}
 \alias{error_path}
 \alias{error_too_many_files}
 \alias{error_vdat_cmd}
@@ -24,9 +23,7 @@ error_file_location(vdata_file, error)
 
 error_generic_call(what, error)
 
-error_image_name(x)
-
-error_path(x)
+error_path(path)
 
 error_too_many_files(output_format)
 
@@ -38,6 +35,8 @@ error_vdat_sub_cmd(x)
 \item{x}{argument}
 
 \item{error}{Character. Error from exec_internal(), passed through \code{rawToChar}}
+
+\item{path}{a \code{character} string that is a file/folder path.}
 
 \item{vald_args}{vector of valid arguments}
 }

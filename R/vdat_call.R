@@ -34,8 +34,9 @@ vdat_call <- function(
   vdat_loc <- vdat_here()
 
   ## Enter Wine mode if needed
+  
   if (Sys.getenv("RVDAT_WINE_EXE") != "") {
-    alert_wine_mode()
+    alert_mode(mode = "wine")
 
     Sys.setenv(WINEDEBUG = "fixme-all")
     on.exit(Sys.unsetenv("WINEDEBUG"))
