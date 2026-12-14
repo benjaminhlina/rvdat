@@ -2,22 +2,28 @@
 #'
 #' @param outdir directory containing the Fathom Connect installer.
 #' @param timeout how long to wait for the website to respond in seconds.
-#' @param for_docker a logical value that determines where to download and unzip 
+#' @param for_docker a logical value that determines where to download and unzip
 #'   fathom connect. Default is `FALSE`. If `TRUE` it will download and unzip the installer
 #'   in the root directory of the package i.e., `normalizePath(find.package("rvdat"))`. `
+#' @param silent a logical value that turns off messages. Mostly used for internal
+#' processes.
 #'
 #' @export
-update_fathom <- function(outdir = getwd(), timeout = 30, 
-  for_docker = FALSE) {
+update_fathom <- function(
+  outdir = getwd(),
+  timeout = 30,
+  for_docker = FALSE,
+  silent = FALSE
+) {
   rlang::check_installed(c("chromote", "jsonlite"))
 
   # Current version, from the .msi filename
   pattern <- "^Install-Fathom-Connect-([0-9]+\\.[0-9]+\\.[0-9]+)-.*\\.msi$"
   if (isTRUE(for_docker)) {
-     outdir <- find.package("rvdat") |>
-       normalizePath()
+    outdir <- find.package("rvdat") |>
+      normalizePath()
   } else {
-  outdir <- normalizePath(outdir, mustWork = TRUE)
+    outdir <- normalizePath(outdir, mustWork = TRUE)
   }
 
   msi <- list.files(outdir, pattern = pattern)
@@ -32,14 +38,18 @@ update_fathom <- function(outdir = getwd(), timeout = 30,
   on.exit(session$close(), add = TRUE)
 
   evaluate <- function(js) {
-    tryCatch(session$Runtime$evaluate(js)$result$value, error = function(e) NULL)
+    tryCatch(session$Runtime$evaluate(js)$result$value, error = function(e) {
+      NULL
+    })
   }
 
   wait_for <- function(f) {
     end <- Sys.time() + timeout
     while (Sys.time() < end) {
       out <- f()
-      if (length(out) > 0) return(out)
+      if (length(out) > 0) {
+        return(out)
+      }
       Sys.sleep(0.5)
     }
     cli::cli_abort("Timed out waiting for the Innovasea website.")
@@ -73,13 +83,17 @@ update_fathom <- function(outdir = getwd(), timeout = 30,
   })
   available <- numeric_version(sub(".*[^0-9.]", "", available))
 
-  if (available > current) {
-    cli::cli_alert_warning(
-      "Fathom Connect {as.character(available)} is available (you have
+  if (isFALSE(silent)) {
+    if (available > current) {
+      cli::cli_alert_warning(
+        "Fathom Connect {as.character(available)} is available (you have
       {as.character(current)}). Update with {.fn download_fathom}."
-    )
-  } else {
-    cli::cli_alert_success("Fathom Connect {as.character(current)} is up to date.")
+      )
+    } else {
+      cli::cli_alert_success(
+        "Fathom Connect {as.character(current)} is up to date."
+      )
+    }
   }
 
   invisible(available > current)

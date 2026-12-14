@@ -4,7 +4,12 @@
 \alias{update_fathom}
 \title{Check for a Fathom Connect update}
 \usage{
-update_fathom(outdir = getwd(), timeout = 30, for_docker = FALSE)
+update_fathom(
+  outdir = getwd(),
+  timeout = 30,
+  for_docker = FALSE,
+  silent = FALSE
+)
 }
 \arguments{
 \item{outdir}{directory containing the Fathom Connect installer.}
@@ -14,6 +19,9 @@ update_fathom(outdir = getwd(), timeout = 30, for_docker = FALSE)
 \item{for_docker}{a logical value that determines where to download and unzip
 fathom connect. Default is \code{FALSE}. If \code{TRUE} it will download and unzip the installer
 in the root directory of the package i.e., \code{normalizePath(find.package("rvdat"))}. `}
+
+\item{silent}{a logical value that turns off messages. Mostly used for internal
+processes.}
 }
 \description{
 Check for a Fathom Connect update
