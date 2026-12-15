@@ -2,11 +2,11 @@
 % Please edit documentation in R/vdat_docker.R
 \name{vdat_docker}
 \alias{vdat_docker}
-\title{Run \code{vdat.exe} in docker}
+\title{Run \code{vdat.exe} in Docker}
 \usage{
 vdat_docker(what = "--help", print = TRUE, pass_error = FALSE, ...)
 }
 \description{
-Allows the ability to pull GitHub Container of vdat-docker using \code{vdat.sh}
+Allows the ability to pull GitHub Container of vdat-docker using \code{run_vdat.sh}
 and run \code{vdat.exe}.
 }

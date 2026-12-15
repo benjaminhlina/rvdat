@@ -89,16 +89,16 @@ extract_vdat <- function(print = TRUE, pass_error = FALSE, ...) {
 
 #' Run `vdat.exe` in Docker
 #'
-#' Allows the ability to pull GitHub Container of vdat-docker using `vdat.sh`
+#' Allows the ability to pull GitHub Container of vdat-docker using `run_vdat.sh`
 #' and run `vdat.exe`.
 #' @export
 
 vdat_docker <- function(
-    what = "--help",
-    print = TRUE,
-    pass_error = FALSE,
-    ...
-    ) {
+  what = "--help",
+  print = TRUE,
+  pass_error = FALSE,
+  ...
+) {
   # ---- check if docker is installed piror to running -----
   error_docker_install()
   error_docker_start()
