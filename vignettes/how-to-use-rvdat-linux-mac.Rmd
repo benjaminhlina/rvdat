@@ -1,0 +1,107 @@
+---
+title: "How to use rvdat for Linux and Mac"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{how-to-use-rvdat-linux-mac}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+
+
+# Introduction 
+
+This vignette will walk you through how to use `{rvdat}` on a machine that is running either macOS or Linux. We need to do somethings 
+differently because [Fathom Connect](https://support.fishtracking.innovasea.com/s/downloads) is only developed for Windows. 
+
+One peice of crucial infrastructure is you need to install [Docker](https://www.docker.com/) on your machine. 
+To see installations instructions please visit. 
+  - [macOS](https://docs.docker.com/desktop/install/mac-install/)
+  - [Linux](https://docs.docker.com/engine/install/) 
+
+## Loading the package and Fathom Connect  
+
+First we will load `{rvdat}`. 
+
+
+``` r
+library(rvdat)
+```
+
+Next, we need to download [Fathom Connect](https://support.fishtracking.innovasea.com/s/downloads) and deposit it in the root folder of the package. We can do this by supplying the argument `extract_vdat` with `FALSE` and `for_docker` with `TRUE`. 
+
+
+``` r
+download_fathom(extract_vdat = FALSE, for_docker = TRUE)
+#> ! Use of this function means that you agree to Innovasea's Fathom Connect End User License Agreement!
+#> → Finding download URL from <]8;;https://support.fishtracking.innovasea.com/s/downloadshttps://support.fishtracking.innovasea.com/s/downloads]8;;>...
+#> → Clicking "Download" at <]8;;https://innovasea.my.salesforce.com/sfc/p/#41000000flbW/a/OO000004R0fx/iY846dWjhrFqxxm7PUWh1qfov_TwSImG2gWPdbXHrwshttps://innovasea.my.salesforce.com/sfc/p/#41000000flbW/a/OO000004R0fx/iY846dWjhrFqxxm7PUWh1qfov_TwSImG2gWPdbXHrws]8;;>...
+#> → Downloaded: ']8;;file:///Users/benhlina/Library/CloudStorage/Dropbox/GitHub/rvdat/vignettes/Fathom Connect v4.12.3 Installer.zipFathom Connect v4.12.3 Installer.zip]8;;'.
+#> → Extracting installer from `.zip` file...
+#> → Installer extracted to ']8;;file:///Users/benhlina/Library/R/arm64/4.6/library/rvdat/Install-Fathom-Connect-4.12.3-20261029-19fab4.msi/Users/benhlina/Library/R/arm64/4.6/library/rvdat/Install-Fathom-Connect-4.12.3-20261029-19fab4.msi]8;;'.
+```
+
+## Downloading the docker container 
+
+If you are on macOS, prior to downloading the docker container you need to have the Docker Desktop App downloaded and running in the background. The below will not work if this is not running. If you are Linux you do not need to do this. 
+
+We will first download the docker container using `vdat_docker()` we do not need to specify any arguments. 
+
+``` r
+extract_vdat()
+#> ℹ Docker desktop application is running.
+#> ✔ Fathom Connect 4.12.3 is up to date.
+#> 
+#> ── Downloading Docker Image ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+#> Unable to find image 'ghcr.io/trackyverse/vdat:latest' locally
+#> latest: Pulling from trackyverse/vdat
+#> e314a2087257: Pulling fs layer
+#> d47a71a79954: Pulling fs layer
+#> 916b0eb93fde: Pulling fs layer
+#> 44136fa355b3: Download complete
+#> d47a71a79954: Download complete
+#> ea1323b564c9: Download complete
+#> 916b0eb93fde: Download complete
+#> d47a71a79954: Pull complete
+#> 916b0eb93fde: Pull complete
+#> e314a2087257: Download complete
+#> e314a2087257: Pull complete
+#> Digest: sha256:833277f70ed73ad7c549704d35d03272dead6724150f8ff3e1cb6be6634576b9
+#> Status: Downloaded newer image for ghcr.io/trackyverse/vdat:latest
+#> 
+#> ✔ Docker image download size: 395.23 Mb
+#> ✔ Docker image unpacked size: 414 Mb
+#> Extracting /Users/benhlina/Library/R/arm64/4.6/library/rvdat/Install-Fathom-Connect-4.12.3-20261029-19fab4.msi
+#> vdat.exe extracted to /Users/benhlina/vdat/vdat.exe
+#> 
+#> ── End of Output ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+```
+
+Next we can start to work with `vdat.exe` by calling `vdat_docker()` with an argument. Right now this is going to be `vdat_docker()` but eventually this will become part of `vdat_call()` which you will then just use `vdat_*()` to interact with it. 
+
+
+``` r
+vdat_docker(what = "--help")
+#> Using: /Users/benhlina/vdat/vdat.exe
+#> Usage: Z:\vdat_exe\vdat.exe [OPTIONS] [SUBCOMMAND]
+#> 
+#> Options:
+#>   -h,--help                   Show help and summary of commands, or detailed
+#>                               help for selected command (and exit)
+#>   --help-all                  Show help for all commands (and exit)
+#>   -v,--version                Print application version (and exit)
+#>   --app-id                    Print application identity (and exit)
+#>   -p,--progress               Display progress on console
+#> 
+#> 
+#> Subcommands:
+#>   convert                     Convert file to the given file format
+#>   inspect                     Describe the content of an existing file
+#>   template                    Generate template for a given file format
+#> 
+#> ── End of Output ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+```
+
+Great! We can see that we are able to talk and work with `vdat.exe` on a non-Windows machine. 
+
+Lastly if we ever need to remove `vdat.exe` or the Docker image we can use `rm_vdat()` and `rm_docker_image()`
