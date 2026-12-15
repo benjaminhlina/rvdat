@@ -10,7 +10,7 @@
 #'  Defaults to TRUE.
 #' @param wine_prefix Currently unused. Eventually will allow installation into a
 #'   custom Wine prefix.
-#' @param for_docker a logical value that determines where to download and unzip 
+#' @param for_docker a logical value that determines where to download and unzip
 #'   fathom connect. Default is `FALSE`. If `TRUE` it will download and unzip the installer
 #'   in the root directory of the package i.e., `normalizePath(find.package("rvdat"))`. `
 #'
@@ -22,13 +22,7 @@ download_fathom <- function(
   wine_prefix = NULL,
   for_docker = FALSE
 ) {
-  if (!requireNamespace("chromote", quietly = TRUE)) {
-    cli::cli_abort(
-      "The {.href [{.pkg chromote} package](https://rstudio.github.io/chromote)}
-      must be installed to use this function.",
-      wrap = TRUE
-    )
-  }
+  error_package(pkg = "chromote", site = "https://rstudio.github.io/chromote")
 
   cli::cli_alert_warning(
     c(
@@ -42,10 +36,10 @@ download_fathom <- function(
   dir.create(outdir, showWarnings = FALSE, recursive = TRUE)
 
   if (isTRUE(for_docker)) {
-     outdir <- find.package("rvdat") |>
-       normalizePath()
+    outdir <- find.package("rvdat") |>
+      normalizePath()
   } else {
-  outdir <- normalizePath(outdir, mustWork = TRUE)
+    outdir <- normalizePath(outdir, mustWork = TRUE)
   }
 
   session <- chromote::ChromoteSession$new()
@@ -253,4 +247,4 @@ download_fathom <- function(
   }
 
   invisible(out_path)
-  }
+}
