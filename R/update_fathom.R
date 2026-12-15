@@ -15,7 +15,11 @@ update_fathom <- function(
   for_docker = FALSE,
   silent = FALSE
 ) {
-  rlang::check_installed(c("chromote", "jsonlite"))
+  error_package(pkg = "chromote", site = "https://rstudio.github.io/chromote")
+  error_package(
+    pkg = "jsonlite",
+    site = "https://CRAN.R-project.org/package=jsonlite"
+  )
 
   # Current version, from the .msi filename
   pattern <- "^Install-Fathom-Connect-([0-9]+\\.[0-9]+\\.[0-9]+)-.*\\.msi$"
