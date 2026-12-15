@@ -165,7 +165,7 @@ error_path <- function(path) {
     cli::cli_abort("Directory {.val {path}} does not exist.")
   }
 
-  files <- c("vdat.sh", "Install-Fathom-Connect-*")
+  files <- c("run_vdat.sh", "extract_vdat.sh", "Install-Fathom-Connect-*")
 
   file_paths <- file.path(path, files)
   missing_files <- files[lengths(lapply(file_paths, Sys.glob)) == 0]
@@ -177,7 +177,20 @@ error_path <- function(path) {
     ))
   }
 }
+#' @param pkg a `character` string that is a package name.
+#' @param site a `character` string that the website to the package
+#' @keywords internal
+#' @rdname error_functions
 
+error_package <- function(pkg, site) {
+  if (!requireNamespace(pkg, quietly = TRUE)) {
+    cli::cli_abort(
+      "The {.href [{.pkg {pkg}} package]({site})}
+      must be installed to use this function.",
+      wrap = TRUE
+    )
+  }
+}
 
 #' @keywords internal
 #' @rdname error_functions
@@ -274,7 +287,7 @@ find_wine <- function() {
 #' @keywords internal
 #' @name sys_outputs
 #' @export
-print.vdat_docker <- function(x, image_size, ...) {
+print.vdat_docker <- function(x, image_size = NULL, ...) {
   dots <- list(...)
   args <- dots$args
 
@@ -285,31 +298,27 @@ print.vdat_docker <- function(x, image_size, ...) {
 
   # Print stderr first, in red
   if (nchar(stderr_text) > 0) {
-    cli::cli_h1("Downloading Docker Image")
-    cat(cli::col_red(stderr_text), "\n")
-    cli::cli_alert_success(paste(
-      "Docker image download size:",
-      image_size$download_size,
-      "Mb"
-    ))
-    cli::cli_alert_success(paste(
-      "Docker image unpacked size:",
-      image_size$unpacked_size,
-      "Mb"
-    ))
+    if (!is.null(image_size)) {
+      cli::cli_h1("Downloading Docker Image")
+      cat(cli::col_red(stderr_text), "\n")
+      cli::cli_alert_success(paste(
+        "Docker image download size:",
+        image_size$download_size,
+        "Mb"
+      ))
+      cli::cli_alert_success(paste(
+        "Docker image unpacked size:",
+        image_size$unpacked_size,
+        "Mb"
+      ))
+    } else {
+      cli::cli_h1("{.file vdat.exe} has errored see below")
+      cat(cli::col_red(stderr_text), "\n")
+    }
   }
 
   # Print stdout second, in green
   if (nchar(stdout_text) > 0) {
-    if (!is.null(args)) {
-      if (args == "extract") {
-        cli::cli_h1("Extracting vdat.exe")
-      }
-      if (args == "run") {
-        cli::cli_h1("Running vdat.exe")
-      }
-    }
-
     cat(cli::col_green(stdout_text), "\n")
   }
 
