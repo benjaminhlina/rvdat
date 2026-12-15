@@ -39,7 +39,7 @@ extract_vdat <- function(print = TRUE, pass_error = FALSE, ...) {
   }
   to_update <- update_fathom(
     for_docker = TRUE,
-    silent = TRUE
+    silent = FALSE
   )
 
   if (isTRUE(to_update)) {
@@ -105,53 +105,47 @@ vdat_docker <- function(
   # ---- check path and -----
 
   # get sh path
-  path <- find.package("rvdat") |>
-    normalizePath()
-  
+  path <- package_path()
+
   error_path(path)
 
-  vdat_path <- file.path(Sys.getenv("HOME"), "vdat") |>
-    normalizePath()
+  vdat_path <- vdat_path()
 
-  vdat_exists <- file.exists(file.path(vdat_path, "vdat.exe"))
+  vdat_exists <- vdat_exists(vdat_path)
 
   # ---- path to shell file -----
-  sh_path <- file.path(path, "vdat.sh") |>
+  sh_path <- file.path(path, "run_vdat.sh") |>
     normalizePath()
 
-  # ---- make it excutable -----
-  sys::exec_internal("chmod", c("+x", sh_path))
+  file_access <- file.access(sh_path, mode = 1)
 
- 
-  # ----- run extraction of vdat if needed -----
-  if (vdat_exists == FALSE) {
-    installer_name <- "Install-Fathom-Connect-*"
-
-    what <- file.path(path, installer_name) |> 
-      Sys.glob() |> 
-      normalizePath(mustWork = FALSE)
+  if (!(file_access %in% 0)) {
+    sys::exec_internal("chmod", c("+x", sh_path))
   }
+
   # ---- run vdat ------
-  if (vdat_exists == TRUE) {
-    if (length(what) == 1) {
+  if (vdat_exists %in% TRUE) {
+    if (length(what) %in% 1) {
       what <- strsplit(what, " +")[[1]]
     } else {
-       what <- what
-    } 
-    # what[1] <- sprintf(" %s", what[1])
-}
+      what <- what
+    }
+  } else {
+    cli::cli_abort(
+      "{.file vdat.exe} doesn't exist at {.file {file.path(vdat_path, 'vdat.exe')}}. Please run {.code extract_vdat()}."
+    )
+  }
+
   sh_run <- sys::exec_internal(
     cmd = sh_path,
     args = what,
-    error = FALSE, 
+    error = pass_error,
     ...
-    )
-
-  # ----- git docker image size ----
-
-
-  image_size <- image_size()
+  )
 
   # ----- print output -----
-  print.vdat_docker(x = sh_run, image_size = image_size)
+  if (isTRUE(print)) {
+    print.vdat_docker(x = sh_run)
+  }
+  invisible(sh_run)
 }
