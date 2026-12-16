@@ -16,11 +16,13 @@ knitr::opts_chunk$set(
 
 # Introduction 
 
-This vignette will walk you through how to use `{rvdat}` on a machine that is running either macOS or Linux. We need to do somethings 
+This vignette will walk you through how to use `{rvdat}` on a computer that is running either macOS or Linux to interact with Innovasea's receiver files (i.e., `.vdat/.vrl`). We need to set this up   
 differently because [Fathom Connect](https://support.fishtracking.innovasea.com/s/downloads) is only developed for Windows. 
 
-One peice of crucial infrastructure is you need to install [Docker](https://www.docker.com/) on your machine. 
+One piece of critical infrastructure is you will need on your machine is [Docker](https://www.docker.com/). 
+
 To see installations instructions please visit. 
+
   - [macOS](https://docs.docker.com/desktop/install/mac-install/)
   - [Linux](https://docs.docker.com/engine/install/) 
 
@@ -35,7 +37,7 @@ library(rvdat)
 Next, we need to download [Fathom Connect](https://support.fishtracking.innovasea.com/s/downloads) and deposit it in the root folder of the package. We can do this by supplying the argument `extract_vdat` with `FALSE` and `for_docker` with `TRUE`. 
 
 ```{r download-fathom}
-download_fathom(extract_vdat = FALSE, for_docker = TRUE)
+download_fathom(extract_vdat = FALSE, docker = TRUE)
 ```
 
 ## Downloading the docker container 

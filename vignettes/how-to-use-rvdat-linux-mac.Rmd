@@ -11,11 +11,13 @@ vignette: >
 
 # Introduction 
 
-This vignette will walk you through how to use `{rvdat}` on a machine that is running either macOS or Linux. We need to do somethings 
+This vignette will walk you through how to use `{rvdat}` on a computer that is running either macOS or Linux to interact with Innovasea's receiver files (i.e., `.vdat/.vrl`). We need to set this up   
 differently because [Fathom Connect](https://support.fishtracking.innovasea.com/s/downloads) is only developed for Windows. 
 
-One peice of crucial infrastructure is you need to install [Docker](https://www.docker.com/) on your machine. 
+One piece of critical infrastructure is you will need on your machine is [Docker](https://www.docker.com/). 
+
 To see installations instructions please visit. 
+
   - [macOS](https://docs.docker.com/desktop/install/mac-install/)
   - [Linux](https://docs.docker.com/engine/install/) 
 
@@ -32,7 +34,7 @@ Next, we need to download [Fathom Connect](https://support.fishtracking.innovase
 
 
 ``` r
-download_fathom(extract_vdat = FALSE, for_docker = TRUE)
+download_fathom(extract_vdat = FALSE, docker = TRUE)
 #> ! Use of this function means that you agree to Innovasea's Fathom Connect End User License Agreement!
 #> → Finding download URL from <]8;;https://support.fishtracking.innovasea.com/s/downloadshttps://support.fishtracking.innovasea.com/s/downloads]8;;>...
 #> → Clicking "Download" at <]8;;https://innovasea.my.salesforce.com/sfc/p/#41000000flbW/a/OO000004R0fx/iY846dWjhrFqxxm7PUWh1qfov_TwSImG2gWPdbXHrwshttps://innovasea.my.salesforce.com/sfc/p/#41000000flbW/a/OO000004R0fx/iY846dWjhrFqxxm7PUWh1qfov_TwSImG2gWPdbXHrws]8;;>...
@@ -55,15 +57,15 @@ extract_vdat()
 #> ── Downloading Docker Image ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 #> Unable to find image 'ghcr.io/trackyverse/vdat:latest' locally
 #> latest: Pulling from trackyverse/vdat
-#> e314a2087257: Pulling fs layer
-#> d47a71a79954: Pulling fs layer
 #> 916b0eb93fde: Pulling fs layer
-#> 44136fa355b3: Download complete
-#> d47a71a79954: Download complete
-#> ea1323b564c9: Download complete
+#> d47a71a79954: Pulling fs layer
+#> e314a2087257: Pulling fs layer
 #> 916b0eb93fde: Download complete
-#> d47a71a79954: Pull complete
+#> d47a71a79954: Download complete
 #> 916b0eb93fde: Pull complete
+#> d47a71a79954: Pull complete
+#> 44136fa355b3: Download complete
+#> ea1323b564c9: Download complete
 #> e314a2087257: Download complete
 #> e314a2087257: Pull complete
 #> Digest: sha256:833277f70ed73ad7c549704d35d03272dead6724150f8ff3e1cb6be6634576b9
@@ -77,11 +79,16 @@ extract_vdat()
 #> ── End of Output ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ```
 
-Next we can start to work with `vdat.exe` by calling `vdat_docker()` with an argument. Right now this is going to be `vdat_docker()` but eventually this will become part of `vdat_call()` which you will then just use `vdat_*()` to interact with it. 
+Next we can start to work with `vdat.exe` by calling `vdat_call()` which you will then just use `vdat_*()` to interact with it. 
 
 
 ``` r
-vdat_docker(what = "--help")
+vdat_call(what = "--help")
+#> Wine and Docker found. Use: 
+#> 
+#> 1: Wine
+#> 2: Docker
+#> ℹ Using Docker mode
 #> Using: /Users/benhlina/vdat/vdat.exe
 #> Usage: Z:\vdat_exe\vdat.exe [OPTIONS] [SUBCOMMAND]
 #> 
@@ -98,10 +105,6 @@ vdat_docker(what = "--help")
 #>   convert                     Convert file to the given file format
 #>   inspect                     Describe the content of an existing file
 #>   template                    Generate template for a given file format
-#> 
-#> ── End of Output ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 ```
 
-Great! We can see that we are able to talk and work with `vdat.exe` on a non-Windows machine. 
-
-Lastly if we ever need to remove `vdat.exe` or the Docker image we can use `rm_vdat()` and `rm_docker_image()`
+Great! We can see that we are able to talk and work with `vdat.exe` on a non-Windows machine using Docker. Lastly, if we ever need to remove `vdat.exe` or the Docker image we can use `rm_vdat()` and `rm_docker_image()` to do so. 
