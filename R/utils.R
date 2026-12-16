@@ -84,12 +84,12 @@ error_docker_install <- function() {
     # ---- select the corect url for the right OS
     url <- docker_url[[os]] %||% "https://docs.docker.com/get-docker/"
     # ---- switch out Darwin or "MacOS"
-    os_corect <- switch(os, "Darwin" = "macOS", os)
+    os_correct <- switch(os, "Darwin" = "macOS", os)
     # ---- error
     cli::cli_abort(
       c(
         "x" = "Docker is not installed or not in PATH",
-        "i" = "Install Docker for {.val {os_corect}} using the following architecture
+        "i" = "Install Docker {.val {os_correct}} using the correct architecture 
       {.val {arch}} at {.url {url}}"
       )
     )
