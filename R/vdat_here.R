@@ -6,7 +6,9 @@
 #' @param wine location of `wine.exe`, either a full path name or relative
 #'    to the current working directory. Defaults to the value of the "VDAT_EXE"
 #'    environment variable. Only used on Linux or Mac operating systems.
-#'
+#' @param mode a `character` that is either `"auto"`, `"wine"`, or `"docker"`
+#'    which controls how this detects if both Wine and Docker are installed.
+#'    default is `"auto"`.
 #' @export
 #' @examplesIf all(skip_example_on_ci(), skip_example_on_runiverse())
 #'
