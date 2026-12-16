@@ -24,14 +24,16 @@ testfiles <- testfiles[[1]] |>
 
 testfiles <- testfiles[!duplicated(gsub("[_ ].*\\.", "", basename(testfiles)))]
 testfiles <- testfiles |>
-  file.path("https://github.com/ocean-tracking-network/glatos/raw/dev",
+  file.path(
+    "https://github.com/ocean-tracking-network/glatos/raw/dev",
     ... = _
   ) |>
   URLencode()
 
 ## Download files into tempdir
 for (i in seq_along(testfiles)) {
-  download.file(testfiles[i],
+  download.file(
+    testfiles[i],
     destfile = file.path(
       td,
       URLdecode(
@@ -40,7 +42,8 @@ for (i in seq_along(testfiles)) {
         )
       )
     ),
-    mode = "wb", quiet = TRUE
+    mode = "wb",
+    quiet = TRUE
   )
 }
 
