@@ -510,7 +510,12 @@ vdat_exists <- function(path) {
   vdat_exists <- file.exists(file.path(path, "vdat.exe"))
   return(vdat_exists)
 }
-
+#' @keywords internal
+#' @name path
+vdat_sh_path <- function() {
+  vdat_sh_path <- system.file("vdat.sh", package = "rvdat")
+  return(vdat_sh_path)
+}
 #' @keywords internal
 #' @name path
 vdat_path <- function() {

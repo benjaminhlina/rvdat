@@ -29,8 +29,7 @@ extract_vdat <- function(print = TRUE, pass_error = FALSE, ...) {
 
   # ---- make it excutable -----
 
-  sh_path <- file.path(path, "vdat.sh") |>
-    normalizePath()
+  sh_path <- vdat_sh_path()
 
   file_access <- file.access(sh_path, mode = 1)
 

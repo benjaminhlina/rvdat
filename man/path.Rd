@@ -4,12 +4,15 @@
 \alias{path}
 \alias{package_path}
 \alias{vdat_exists}
+\alias{vdat_sh_path}
 \alias{vdat_path}
 \title{File path functions}
 \usage{
 package_path()
 
 vdat_exists(path)
+
+vdat_sh_path()
 
 vdat_path()
 }
