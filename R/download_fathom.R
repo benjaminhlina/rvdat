@@ -10,7 +10,7 @@
 #'  Defaults to TRUE.
 #' @param wine_prefix Currently unused. Eventually will allow installation into a
 #'   custom Wine prefix.
-#' @param for_docker a logical value that determines where to download and unzip
+#' @param docker a logical value that determines where to download and unzip
 #'   fathom connect. Default is `FALSE`. If `TRUE` it will download and unzip the installer
 #'   in the root directory of the package i.e., `normalizePath(find.package("rvdat"))`. `
 #'
@@ -20,7 +20,7 @@ download_fathom <- function(
   timeout = 30,
   extract_vdat = TRUE,
   wine_prefix = NULL,
-  for_docker = FALSE
+  docker = FALSE
 ) {
   error_package(pkg = "chromote", site = "https://rstudio.github.io/chromote")
 
@@ -35,7 +35,7 @@ download_fathom <- function(
   base_url <- "https://support.fishtracking.innovasea.com/s/downloads"
   dir.create(outdir, showWarnings = FALSE, recursive = TRUE)
 
-  if (isTRUE(for_docker)) {
+  if (isTRUE(docker)) {
     outdir <- find.package("rvdat") |>
       normalizePath()
   } else {

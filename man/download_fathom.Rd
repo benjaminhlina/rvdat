@@ -9,7 +9,7 @@ download_fathom(
   timeout = 30,
   extract_vdat = TRUE,
   wine_prefix = NULL,
-  for_docker = FALSE
+  docker = FALSE
 )
 }
 \arguments{
@@ -25,7 +25,7 @@ Defaults to TRUE.}
 \item{wine_prefix}{Currently unused. Eventually will allow installation into a
 custom Wine prefix.}
 
-\item{for_docker}{a logical value that determines where to download and unzip
+\item{docker}{a logical value that determines where to download and unzip
 fathom connect. Default is \code{FALSE}. If \code{TRUE} it will download and unzip the installer
 in the root directory of the package i.e., \code{normalizePath(find.package("rvdat"))}. `}
 }
