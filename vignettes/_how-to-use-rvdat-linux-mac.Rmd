@@ -47,12 +47,10 @@ We will first download the docker container using `vdat_docker()` we do not need
 extract_vdat()
 ```
 
-Next we can start to work with `vdat.exe` by calling `vdat_docker()` with an argument. Right now this is going to be `vdat_docker()` but eventually this will become part of `vdat_call()` which you will then just use `vdat_*()` to interact with it. 
+Next we can start to work with `vdat.exe` by calling `vdat_call()` which you will then just use `vdat_*()` to interact with it. 
 
 ```{r run-rvdat}
-vdat_docker(what = "--help")
+vdat_call(what = "--help")
 ```
 
-Great! We can see that we are able to talk and work with `vdat.exe` on a non-Windows machine. 
-
-Lastly if we ever need to remove `vdat.exe` or the Docker image we can use `rm_vdat()` and `rm_docker_image()`
+Great! We can see that we are able to talk and work with `vdat.exe` on a non-Windows machine using Docker. Lastly, if we ever need to remove `vdat.exe` or the Docker image we can use `rm_vdat()` and `rm_docker_image()` to do so. 
