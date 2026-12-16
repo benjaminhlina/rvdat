@@ -6,7 +6,7 @@
 \alias{print.vdat_resp}
 \title{Methods}
 \usage{
-\method{print}{vdat_docker}(x, image_size, ...)
+\method{print}{vdat_docker}(x, image_size = NULL, ...)
 
 \method{print}{vdat_resp}(x, ...)
 }
