@@ -17,7 +17,8 @@
 #' vdat_here("c:/program files/innovasea/fathom connect/vdat.exe")
 vdat_here <- function(
   here = Sys.getenv("RVDAT_EXE"),
-  wine = Sys.getenv("RVDAT_WINE_EXE")
+  wine = Sys.getenv("RVDAT_WINE_EXE"),
+  mode = c("auto", "wine", "docker")
 ) {
   if (dir.exists(here)) {
     cli::cli_abort(
@@ -26,9 +27,44 @@ vdat_here <- function(
   }
 
   current_os <- Sys.info()["sysname"]
-
+  Sys.unsetenv("RVDAT_MODE")
   # Check for Wine installation on non-Windows OSes
   if (current_os != "Windows") {
+    have_wine <- file.exists(wine) ||
+      tryCatch(
+        {
+          find_wine()
+          TRUE
+        },
+        error = function(e) FALSE
+      )
+    have_docker <- nzchar(Sys.which("docker"))
+
+    if (mode == "auto") {
+      mode <- if (have_wine && have_docker) {
+        if (interactive()) {
+          c("wine", "docker")[
+            utils::menu(
+              c("Wine", "Docker"),
+              title = "Wine and Docker found. Use:"
+            )
+          ]
+        } else {
+          "wine"
+        }
+      } else if (have_docker) {
+        "docker"
+      } else {
+        "wine"
+      }
+    }
+
+    if (mode == "docker") {
+      alert_mode("docker")
+      Sys.setenv(RVDAT_MODE = "docker")
+      Sys.setenv(RVDAT_WINE_EXE = "")
+      return(invisible("docker"))
+    }
     if (file.exists(wine)) {
       Sys.setenv(RVDAT_WINE_EXE = wine)
     } else {
