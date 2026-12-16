@@ -83,7 +83,7 @@ vdat_call <- function(
       )
     }
     # ---- path to shell file -----
-    vdat_loc <- file.path(path, "run_vdat.sh") |>
+    vdat_loc <- file.path(path, "vdat.sh") |>
       normalizePath()
 
     file_access <- file.access(vdat_loc, mode = 1)

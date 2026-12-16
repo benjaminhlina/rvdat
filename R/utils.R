@@ -165,7 +165,7 @@ error_path <- function(path) {
     cli::cli_abort("Directory {.val {path}} does not exist.")
   }
 
-  files <- c("run_vdat.sh", "extract_vdat.sh", "Install-Fathom-Connect-*")
+  files <- c("vdat.sh", "Install-Fathom-Connect-*")
 
   file_paths <- file.path(path, files)
   missing_files <- files[lengths(lapply(file_paths, Sys.glob)) == 0]

@@ -1,4 +1,4 @@
-#' Pull GitHub Container of vdat-docker using `extract_vdat.sh`.
+#' Pull GitHub Container of vdat-docker using `vdat.sh`.
 #'
 #' @param print `logical` value that determines if the output is printed. Defaults
 #' to `TRUE`.
@@ -29,7 +29,7 @@ extract_vdat <- function(print = TRUE, pass_error = FALSE, ...) {
 
   # ---- make it excutable -----
 
-  sh_path <- file.path(path, "extract_vdat.sh") |>
+  sh_path <- file.path(path, "vdat.sh") |>
     normalizePath()
 
   file_access <- file.access(sh_path, mode = 1)

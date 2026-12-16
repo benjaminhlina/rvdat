@@ -19,6 +19,40 @@ if [ "$HOST_ARCH" = "aarch64" ] || [ "$HOST_ARCH" = "arm64" ]; then
   DOCKER_PLATFORM="--platform linux/amd64"
 fi
 #####
+
+##### Extract vdat.exe from the Fathom Connect installer if an MSI is provided #####
+if [[ -n ${1:-} && -e ${1:-} && ${1:-} =~ .*\.msi$ ]]; then
+  echo "Extracting $1"
+
+  # Get the full .msi path
+  MSI_PATH="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
+
+  # Pull out vdat.exe from the Fathom Connect installer
+  ## --rm -> remove container after run
+  ## -v _> mount the .msi file to /tmp/fathom_connect.msi in container
+  ## -v -> mount the ~/vdat directory to /VDAT in container
+  ## $VDAT_DOCKER -c -> run the following commands in a shell
+  ##    within the container
+  ## msiextract fathom_connect.msi > /dev/null -> extract the .msi file and 
+  ##    suppress output
+  ## mv Innovasea/Fathom\ Connect/vdat.exe /VDAT/vdat.exe -> move the extracted
+  ##    vdat.exe file to the mounted ~/vdat directory
+
+  docker run --rm $DOCKER_PLATFORM \
+    -v $MSI_PATH:/tmp/fathom_connect.msi \
+    -v $VDAT_DIR:/VDAT \
+    -w /tmp \
+    "$VDAT_DOCKER" sh -c \
+      "msiextract /tmp/fathom_connect.msi > /dev/null && \
+      mv Innovasea/Fathom\ Connect/vdat.exe /VDAT/vdat.exe"
+
+  echo "vdat.exe extracted to $VDAT_DIR/vdat.exe"
+#####
+
+
+
+##### If the first argument is not an MSI, run vdat.exe with Wine #####
+else
   # get the full path of vdat  
   VDAT_FULL_PATH="$(cd "$VDAT_DIR" && pwd)/vdat.exe"
 
@@ -81,4 +115,6 @@ docker_command+=""" -w /data \
 
 eval "$docker_command"
 
+
+fi
 ####
