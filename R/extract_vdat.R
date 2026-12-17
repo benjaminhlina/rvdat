@@ -17,9 +17,9 @@ extract_vdat <- function(print = TRUE, pass_error = FALSE, ...) {
   # is docker running if not start it
   start_docker()
   # get path
-  path <- package_path()
+  path <- fathom_path()
 
-  error_path(path)
+  # error_path(path)
 
   vdat_path <- vdat_path()
 
@@ -37,7 +37,7 @@ extract_vdat <- function(print = TRUE, pass_error = FALSE, ...) {
     sys::exec_internal("chmod", c("+x", sh_path))
   }
   to_update <- update_fathom(
-    for_docker = TRUE,
+    docker = TRUE,
     silent = FALSE
   )
 
@@ -49,7 +49,7 @@ extract_vdat <- function(print = TRUE, pass_error = FALSE, ...) {
 
     if (!identical(toupper(trimws(answer)), "Y")) {
       cli::cli_abort(
-        "Please run {.code download_fathom(extract_vdat = FALSE, for_docker = TRUE)} to
+        "Please run {.code download_fathom(extract_vdat = FALSE, docker = TRUE)} to
           update to the newest version of Fathom Connect."
       )
     }

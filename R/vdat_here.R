@@ -13,7 +13,7 @@
 #' @examplesIf all(skip_example_on_ci(), skip_example_on_runiverse())
 #'
 #' # Auto-find vdat:
-#' vdat_here()
+#' vdat_here(mode = "wine")
 #'
 #' # Provide an explicit location:
 #' vdat_here("c:/program files/innovasea/fathom connect/vdat.exe")

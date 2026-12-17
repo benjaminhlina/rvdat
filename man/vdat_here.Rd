@@ -30,7 +30,7 @@ Write the location of \code{vdat.exe} to the environmental variables.
 \dontshow{if (all(skip_example_on_ci(), skip_example_on_runiverse())) withAutoprint(\{ # examplesIf}
 
 # Auto-find vdat:
-vdat_here()
+vdat_here(mode = "wine")
 
 # Provide an explicit location:
 vdat_here("c:/program files/innovasea/fathom connect/vdat.exe")

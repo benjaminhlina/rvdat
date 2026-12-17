@@ -35,9 +35,15 @@ download_fathom <- function(
   base_url <- "https://support.fishtracking.innovasea.com/s/downloads"
   dir.create(outdir, showWarnings = FALSE, recursive = TRUE)
 
+  # instead of creating temp director and saving it as an option here we
+  # can use the base tools functions to cache the location
   if (isTRUE(docker)) {
-    outdir <- find.package("rvdat") |>
-      normalizePath()
+    # rm_fathom_connect()
+    outdir <- tools::R_user_dir("rvdat", "cache")
+    # outdir <- tempfile("rvdat_fathom_")
+    dir.create(outdir, recursive = TRUE)
+    outdir <- normalizePath(outdir)
+    options(rvdat.fathom_dir = outdir)
   } else {
     outdir <- normalizePath(outdir, mustWork = TRUE)
   }

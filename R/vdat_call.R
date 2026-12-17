@@ -66,12 +66,8 @@ vdat_call <- function(
   } else if (vdat_loc == "docker") {
     error_docker_install()
     error_docker_start()
-    # ---- check path and -----
 
     # get sh path
-    path <- package_path()
-
-    error_path(path)
 
     vdat_path <- vdat_path()
 
