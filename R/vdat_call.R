@@ -31,7 +31,7 @@ vdat_call <- function(
   pass_error = FALSE,
   ...
 ) {
-  vdat_loc <- vdat_here(mode = "auto")
+  vdat_loc <- vdat_here()
 
   ## Enter Wine mode if needed
 
@@ -66,7 +66,7 @@ vdat_call <- function(
   } else if (vdat_loc == "docker") {
     error_docker_install()
     error_docker_start()
-
+    alert_mode("docker")
     # get sh path
 
     vdat_path <- vdat_path()
