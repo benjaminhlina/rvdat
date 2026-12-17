@@ -4,24 +4,7 @@
 \alias{vdat_here}
 \title{Write the location of \code{vdat.exe} to the environmental variables.}
 \usage{
-vdat_here(
-  here = Sys.getenv("RVDAT_EXE"),
-  wine = Sys.getenv("RVDAT_WINE_EXE"),
-  mode = c("auto", "wine", "docker")
-)
-}
-\arguments{
-\item{here}{location of \code{vdat.exe}, either a full path name or relative
-to the current working directory. Defaults to the value of the "VDAT_EXE"
-environment variable}
-
-\item{wine}{location of \code{wine.exe}, either a full path name or relative
-to the current working directory. Defaults to the value of the "VDAT_EXE"
-environment variable. Only used on Linux or Mac operating systems.}
-
-\item{mode}{a \code{character} that is either \code{"auto"}, \code{"wine"}, or \code{"docker"}
-which controls how this detects if both Wine and Docker are installed.
-default is \code{"auto"}.}
+vdat_here()
 }
 \description{
 Write the location of \code{vdat.exe} to the environmental variables.
@@ -30,7 +13,7 @@ Write the location of \code{vdat.exe} to the environmental variables.
 \dontshow{if (all(skip_example_on_ci(), skip_example_on_runiverse())) withAutoprint(\{ # examplesIf}
 
 # Auto-find vdat:
-vdat_here(mode = "wine")
+vdat_here()
 
 # Provide an explicit location:
 vdat_here("c:/program files/innovasea/fathom connect/vdat.exe")
