@@ -2,13 +2,16 @@
 % Please edit documentation in R/utils.R
 \name{path}
 \alias{path}
-\alias{package_path}
+\alias{fathom_path}
+\alias{fathom_dir}
 \alias{vdat_exists}
 \alias{vdat_sh_path}
 \alias{vdat_path}
 \title{File path functions}
 \usage{
-package_path()
+fathom_path()
+
+fathom_dir()
 
 vdat_exists(path)
 

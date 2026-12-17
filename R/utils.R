@@ -51,10 +51,10 @@ skip_example_on_runiverse <- function() {
 #' Error functions
 #'
 #' @param x argument
-#' @param vald_args vector of valid arguments
+#' @param valid_args vector of valid arguments
 #'
 #' @keywords internal
-#' @rdname error_functions
+#' @name error_functions
 
 error_args <- function(x, valid_args) {
   if (!is.character(x) || !all(x %in% valid_args)) {
@@ -89,8 +89,7 @@ error_docker_install <- function() {
     cli::cli_abort(
       c(
         "x" = "Docker is not installed or not in PATH",
-        "i" = "Install Docker {.val {os_correct}} using the correct architecture 
-      {.val {arch}} at {.url {url}}"
+        "i" = "Install Docker {.val {os_correct}} using the correct architecture {.val {arch}} at {.url {url}}"
       )
     )
   }
@@ -165,7 +164,7 @@ error_path <- function(path) {
     cli::cli_abort("Directory {.val {path}} does not exist.")
   }
 
-  files <- c("vdat.sh", "Install-Fathom-Connect-*")
+  files <- c("vdat.sh")
 
   file_paths <- file.path(path, files)
   missing_files <- files[lengths(lapply(file_paths, Sys.glob)) == 0]
@@ -493,16 +492,47 @@ rm_vdat <- function() {
   file.remove(vdat_path)
 }
 
+#' Remove `Install-Fathom-Connect-*.msi`
+#' @export
+#' @name clean_up
+rm_fathom_connect <- function() {
+  path <- fathom_path()
+  if (!dir.exists(path)) {
+    cli::cli_alert_info("No Fathom Connect download to remove.")
+    return(invisible(FALSE))
+  }
+
+  unlink(path, recursive = TRUE)
+  options(rvdat.fathom_dir = NULL)
+
+  cli::cli_alert_success("Removed Fathom Connect download.")
+  invisible(TRUE)
+}
+
 
 #' File path functions
 #' @keywords internal
 #' @name path
-package_path <- function() {
-  path <- find.package("rvdat") |>
-    normalizePath()
-
+fathom_path <- function() {
+  path <- fathom_dir()
+  if (is.null(path) || !dir.exists(path)) {
+    cli::cli_abort(
+      "No Fathom Connect download found. Run {.code download_fathom(extract_vdat = FALSE, docker = TRUE)} to download."
+    )
+  }
   return(path)
 }
+
+#' @keywords internal
+#' @name path
+fathom_dir <- function() {
+  dir <- getOption(
+    "rvdat.fathom_dir",
+    default = tools::R_user_dir("rvdat", "cache")
+  )
+  return(dir)
+}
+
 #' @param path a string contianing a path
 #' @keywords internal
 #' @name path

@@ -4,11 +4,14 @@
 \alias{rm_docker_image}
 \alias{clean_up}
 \alias{rm_vdat}
+\alias{rm_fathom_connect}
 \title{Clean up after extracting}
 \usage{
 rm_docker_image()
 
 rm_vdat()
+
+rm_fathom_connect()
 }
 \description{
 Remove docker image or \code{vdat.exe}
