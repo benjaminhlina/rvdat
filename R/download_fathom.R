@@ -41,9 +41,22 @@ download_fathom <- function(
     # rm_fathom_connect()
     outdir <- tools::R_user_dir("rvdat", "cache")
     # outdir <- tempfile("rvdat_fathom_")
-    dir.create(outdir, recursive = TRUE)
+    dir.create(outdir, showWarnings = FALSE, recursive = TRUE)
     outdir <- normalizePath(outdir)
     options(rvdat.fathom_dir = outdir)
+
+    installer <- Sys.glob(file.path(outdir, "Install-Fathom-Connect-*"))
+
+    if (length(installer) > 0) {
+      if (!isTRUE(update_fathom(docker = TRUE, silent = FALSE))) {
+        cli::cli_alert_success(
+          "Fathom Connect already exists at {.path {installer}} and does not need to be download. You can proceed to using {.code extract_vdat()}"
+        )
+        return(invisible(installer))
+      }
+
+      unlink(installer) # outdated, remove before downloading the new one
+    }
   } else {
     outdir <- normalizePath(outdir, mustWork = TRUE)
   }
