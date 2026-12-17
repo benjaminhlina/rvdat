@@ -47,7 +47,7 @@ test_that("Warns about Wine mode.", {
 
   expect_message(
     vdat_call(print = FALSE),
-    "Using Wine mode: EXPERIMENTAL!",
+    "Using Wine mode.",
     fixed = TRUE
   )
 })

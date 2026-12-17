@@ -53,7 +53,6 @@ test_that("errors error", {
     "Is abc a valid command\\?"
   )
 
-
   expect_error(
     error_too_many_files("csv"),
     "Only one file is allowed at a time\\."
@@ -70,7 +69,6 @@ test_that("errors error", {
     error_too_many_files("json"),
     "Consider using lapply\\(vdata_files, vdat_to_json\\)\\."
   )
-
 
   expect_error(
     error_file_location(
@@ -97,69 +95,64 @@ test_that("errors error", {
   )
 })
 
-# ----- start test for error_docker_running() ----- 
+# ----- start test for error_docker_running() -----
 test_that("error_docker_running() errors", {
+  quit_docker()
   expect_error(
-   error_docker_start(),
-   "Docker is not running", 
-   fixed = TRUE
+    error_docker_start(),
+    "Docker is not running",
+    fixed = TRUE
   )
-}
-)
-# ----- end test for error_docker_start() ----- 
-# ----- start test for alert_mode() ----- 
+})
+# ----- end test for error_docker_start() -----
+# ----- start test for alert_mode() -----
 test_that("alert_mode() when set to docker returns proper information", {
   start_docker()
   expect_message(
-    alert_mode("docker"), 
-    "Using Docker mode: EXPERIMENTAL!",
+    alert_mode("docker"),
+    "Using Docker mode.",
     fixed = TRUE
   )
   quit_docker()
-}
-)
+})
+
 test_that("alert_mode() when set to wine", {
-  find_wine()
   expect_message(
-    alert_mode(mode = "wine"), 
-    fixed = TRUE, 
-    "Using Wine mode: EXPERIMENTAL!")
-  }
-)
-# ----- end test for alert_mode() ----- 
-# ------ start test for error_path()----- 
+    alert_mode(mode = "wine"),
+    fixed = TRUE,
+    "Using Wine mode."
+  )
+})
+# ----- end test for alert_mode() -----
+# ------ start test for error_path()-----
 test_that("error_path() errors when path not supplied", {
   expect_error(
     error_path(),
     "is missing or NULL.",
     fixed = TRUE
   )
-}
-)
+})
 test_that("error_path() errors when non-character and more than 1 supplied", {
   expect_error(
-    error_path(c("x", "y")), 
-    fixed = TRUE, 
+    error_path(c("x", "y")),
+    fixed = TRUE,
     "`path` needs to be a character and has a length greater 1"
   )
-}
-)
+})
 test_that("error_path() errors when path doesn't exisits", {
   expect_error(
-    error_path("var/check"), 
-    fixed = TRUE, 
+    error_path("var/check"),
+    fixed = TRUE,
     "does not exist."
   )
-}
-)
+})
 test_that("error_path() errors when missing a file", {
   path <- find.package("rvdat") |>
     normalizePath()
   expect_error(
-    error_path(path), 
-    fixed = TRUE, 
+    error_path(path),
+    fixed = TRUE,
     "Missing file(s) in path"
   )
-}
-)
-# ------ end test for error_path()----- 
+})
+# ------ end test for error_path()-----

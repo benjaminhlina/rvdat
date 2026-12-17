@@ -181,7 +181,7 @@ What version?
 
 ``` r
 vdat_version()
-#> ℹ Using Wine mode: EXPERIMENTAL!
+#> ℹ Using Wine mode.
 #> [1] "vdat-17.3.1-20261023-47f0c3-release"
 ```
 
@@ -189,7 +189,7 @@ Convert a VRL to CSV:
 
 ``` r
 ## vdat_to_csv("SOME-VDAT-FILE")
-#> ℹ Using Wine mode: EXPERIMENTAL!
+#> ℹ Using Wine mode.
 #> ✔ File converted:
 #>   /tmp/RtmpUv6ybG/readme_files/HR2-180_461396_2021-04-20_173145.vdat
 #> ℹ File saved in:
@@ -200,7 +200,7 @@ Convert a VRL to a folder of CSVs split by data type:
 
 ``` r
 ## vdat_to_folder("SOME-VDAT-FILE")
-#> ℹ Using Wine mode: EXPERIMENTAL!
+#> ℹ Using Wine mode.
 #> ✔ File converted:
 #>   /tmp/RtmpUv6ybG/readme_files/HR2-180_461396_2021-04-20_173145.vdat
 #> ℹ Files saved in:
@@ -213,7 +213,7 @@ Check out the file metadata:
 
 ``` r
 ## vdat_inspect("SOME-VDAT-FILE")
-#> ℹ Using Wine mode: EXPERIMENTAL!
+#> ℹ Using Wine mode.
 #> ==============================================================================
 #>                                      VDAT                                     
 #> ==============================================================================
@@ -260,7 +260,7 @@ See the fields associated with different data types:
 
 ``` r
 vdat_template(format = "csv.fathom")
-#> ℹ Using Wine mode: EXPERIMENTAL!
+#> ℹ Using Wine mode.
 #> $ATTITUDE_DESC
 #> [1] "Device Time (UTC)"   "Time"                "Time Offset (h)"    
 #> [4] "Time Correction (s)" "Model"               "Serial Number"      
@@ -548,7 +548,7 @@ Call VDAT using standard flags:
 
 ``` r
 vdat_call("--help")
-#> ℹ Using Wine mode: EXPERIMENTAL!
+#> ℹ Using Wine mode.
 #> Usage: C:\Program Files\Innovasea\Fathom Connect\vdat.exe [OPTIONS] [SUBCOMMAND]
 #> 
 #> Options:

@@ -71,7 +71,7 @@ To take a quick glimpse of the VDAT file's metadata, we can use `vdat_inspect`. 
 inspect_df <- vdat_inspect(
   file.path(td, "VR2AR_546310_20190613_1.vrl")
 )
-#> ℹ Using Wine mode: EXPERIMENTAL!
+#> ℹ Using Wine mode.
 #> Error in `error_file_location()` at rvdat/R/vdat_inspect.R:18:5:
 #> ✖ Call to VDAT failed with error:
 #>   00b8:err:environ:init_peb starting
@@ -96,7 +96,7 @@ vdat_to_csv(
   file.path(td, "VR2AR_546310_20190613_1.vrl"),
   outdir = td
 )
-#> ℹ Using Wine mode: EXPERIMENTAL!
+#> ℹ Using Wine mode.
 #> Error in `error_file_location()` at rvdat/R/vdat_to.R:105:5:
 #> ✖ Call to VDAT failed with error:
 #>   !! ERROR: Invalid Argument: file is
@@ -116,7 +116,7 @@ vdat_to_csv(
   file.path(td, "VR2AR_546310_20190613_1.vrl"),
   outdir = td
 )
-#> ℹ Using Wine mode: EXPERIMENTAL!
+#> ℹ Using Wine mode.
 #> Error in `error_file_location()` at rvdat/R/vdat_to.R:105:5:
 #> ✖ Call to VDAT failed with error:
 #>   !! ERROR: Invalid Argument: file is
@@ -139,7 +139,7 @@ vdat_to_csv(
   outdir = td,
   time_corrected = TRUE
 )
-#> ℹ Using Wine mode: EXPERIMENTAL!
+#> ℹ Using Wine mode.
 #> Error in `error_file_location()` at rvdat/R/vdat_to.R:105:5:
 #> ✖ Call to VDAT failed with error:
 #>   !! ERROR: Invalid Argument: file is
@@ -178,7 +178,7 @@ vdat_to_folder(
   file.path(td, "VR2AR_546310_20190613_1.vrl"),
   outdir = td
 )
-#> ℹ Using Wine mode: EXPERIMENTAL!
+#> ℹ Using Wine mode.
 #> Error in `error_file_location()` at rvdat/R/vdat_to.R:105:5:
 #> ✖ Call to VDAT failed with error:
 #>   !! ERROR: Invalid Argument: file is
@@ -219,7 +219,7 @@ download.file(
 hr_output <- vdat_inspect(
   file.path(td, "HR2-180_461396_2021-04-20_173145.vdat")
 )
-#> ℹ Using Wine mode: EXPERIMENTAL!
+#> ℹ Using Wine mode.
 #> Error in `error_file_location()` at rvdat/R/vdat_inspect.R:18:5:
 #> ✖ Call to VDAT failed with error:
 #>   !! ERROR: Invalid Argument: file is

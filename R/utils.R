@@ -11,13 +11,13 @@ alert_mode <- function(mode = c("docker", "wine")) {
     docker_info <- is_docker_running()
     status <- docker_info$status
     if (status %in% 0) {
-      cli::cli_alert_info("Using Docker mode")
+      cli::cli_alert_info("Using Docker mode.")
     }
   }
 
   if (mode %in% "wine") {
     # if (Sys.getenv("RVDAT_WINE_EXE") != "") {
-    cli::cli_alert_info("Using Wine mode")
+    cli::cli_alert_info("Using Wine mode.")
     # }
   }
 }

@@ -202,8 +202,7 @@ download_fathom <- function(
       )
     } else {
       # find_wine()
-      cli::cli_alert_info("Using Wine mode: EXPERIMENTAL!")
-
+      alert_mode("wine")
       Sys.setenv(
         WINEDEBUG = "-all",
         WINEPREFIX = file.path(temp_dir, "wine"),
