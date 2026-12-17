@@ -14,6 +14,7 @@
 ^vignettes/_vdat-data-structure\.Rmd$
 ^vignettes/_vdat-data-columns\.Rmd$
 ^vignettes/_matos-rvdat\.Rmd$
+^vignettes/_how-to-use-rvdat-linux-mac\.Rmd$
 ^codecov\.yml$
 ^codemeta\.json$
 ^[.]?air[.]toml$

@@ -30,7 +30,7 @@ First we will load `{rvdat}`.
 library(rvdat)
 ```
 
-Next, we need to download [Fathom Connect](https://support.fishtracking.innovasea.com/s/downloads) and deposit it in the root folder of the package. We can do this by supplying the argument `extract_vdat` with `FALSE` and `for_docker` with `TRUE`. 
+Next, we need to download [Fathom Connect](https://support.fishtracking.innovasea.com/s/downloads) and deposit it in the root folder of the package. We can do this by supplying the argument `extract_vdat` with `FALSE` and `docker` with `TRUE`. 
 
 
 ``` r
